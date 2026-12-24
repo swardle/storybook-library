@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ふみきり かんかん かーん — Fumikiri Kankan Kaan Interactive Storybook</title>
+  <meta
+    name="description"
+    content="Interactive Japanese and English read-aloud picture book for Fumikiri Kankan Kaan with realistic train sounds and a working railroad crossing signal."
+  />
+  <meta property="og:title" content="ふみきり かんかん かーん — Bilingual Train Storybook" />
+  <meta property="og:description" content="Read along in Japanese and English with real train and railroad crossing bell sounds." />
+  <meta property="og:image" content="images/spread-00-cover.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Striped Fumikiri Top Hazard Accent -->
+  <div class="hazard-trim" aria-hidden="true"></div>
+
+  <!-- Top Header & Live Animated Fumikiri Signal -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <div class="title-group">
+        <div class="mini-signal" id="live-signal" data-state="down" data-arrow="left" aria-hidden="true">
+          <svg viewBox="0 0 88 64" class="signal-svg">
+            <!-- Post -->
+            <rect x="24" y="6" width="6" height="54" rx="2" fill="#23252a" />
+            <!-- Crossbuck X -->
+            <g transform="translate(27 16)">
+              <rect x="-15" y="-3.5" width="30" height="7" rx="1.5" transform="rotate(34)" fill="#f7c815" stroke="#23252a" stroke-width="1.6" />
+              <rect x="-15" y="-3.5" width="30" height="7" rx="1.5" transform="rotate(-34)" fill="#f7c815" stroke="#23252a" stroke-width="1.6" />
+              <rect x="-4" y="-3.5" width="8" height="7" fill="#23252a" />
+            </g>
+            <!-- Red Alternating Warning Lamps -->
+            <circle cx="17" cy="34" r="6" class="lamp lamp-left" />
+            <circle cx="37" cy="34" r="6" class="lamp lamp-right" />
+            <!-- Direction Arrow Box -->
+            <rect x="13" y="43" width="28" height="12" rx="2.5" fill="#1e2026" />
+            <text x="27" y="52.5" text-anchor="middle" class="arrow-txt" id="signal-arrow-txt">&#8592;</text>
+            <!-- Animated Barrier Gate Arm -->
+            <g class="gate-pivot" id="gate-arm" transform="translate(46 52)">
+              <rect x="0" y="-3" width="38" height="6" rx="2" fill="url(#gateStripe)" stroke="#23252a" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="4.5" fill="#f7c815" stroke="#23252a" stroke-width="1.5" />
+            </g>
+            <defs>
+              <pattern id="gateStripe" width="8" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+                <rect width="4" height="6" fill="#f7c815" />
+                <rect x="4" width="4" height="6" fill="#23252a" />
+              </pattern>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="book-heading">
+            <span class="jp-title">ふみきり かんかん かーん</span>
+            <span class="en-subtitle">Railroad Crossing &bull; Bilingual Audio Book</span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="../" class="library-back-link" style="color:var(--ink-main);border-color:var(--border-strong);background:var(--bg-card);" title="Back to Storybook Library">&#8592; Library</a>
+        <button type="button" id="btn-view-mode" class="chip-btn" title="Switch between Book View and Scroll All View">
+          <span id="view-mode-label">All Pages</span>
+        </button>
+        <button type="button" id="btn-romaji-toggle" class="chip-btn is-on" aria-pressed="true" title="Show or hide Romaji pronunciation">
+          Romaji
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Real Train & Crossing Soundboard -->
+  <section class="soundboard-wrap" aria-label="Train and railroad crossing soundboard">
+    <div class="soundboard-inner">
+      <div class="soundboard-head">
+        <span class="sb-title">Train Soundboard &bull; でんしゃのおと</span>
+        <span class="sb-status" id="audio-status">Tap any button for real train sounds</span>
+      </div>
+      <div class="sound-pills">
+        <button type="button" class="snd-btn snd-btn--bell" id="snd-bell" data-sound="bellToggle">
+          <span class="snd-ico" aria-hidden="true">&#128276;</span>
+          <span class="snd-lbl">カンカン Bell</span>
+        </button>
+        <button type="button" class="snd-btn snd-btn--blue" data-sound="rapidExpress">
+          <span class="snd-ico" aria-hidden="true">&#128646;</span>
+          <span class="snd-lbl">Rapid Train</span>
+        </button>
+        <button type="button" class="snd-btn snd-btn--shinkansen" data-sound="shinkansen">
+          <span class="snd-ico" aria-hidden="true">&#128645;</span>
+          <span class="snd-lbl">Shinkansen</span>
+        </button>
+        <button type="button" class="snd-btn snd-btn--pass" data-sound="twoTrainsPass">
+          <span class="snd-ico" aria-hidden="true">&#8644;</span>
+          <span class="snd-lbl">2 Trains Whoosh!</span>
+        </button>
+        <button type="button" class="snd-btn snd-btn--express" data-sound="limitedExpress">
+          <span class="snd-ico" aria-hidden="true">&#128644;</span>
+          <span class="snd-lbl">Limited Exp.</span>
+        </button>
+        <button type="button" class="snd-btn snd-btn--horn" data-sound="trainHorn">
+          <span class="snd-ico" aria-hidden="true">&#128227;</span>
+          <span class="snd-lbl">Train Horn</span>
+        </button>
+        <button type="button" class="snd-btn snd-btn--stop" id="snd-stop" data-sound="stopAll">
+          <span class="snd-ico" aria-hidden="true">&#9209;</span>
+          <span class="snd-lbl">Stop</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Storybook Stage -->
+  <main class="reader-main" id="reader-main">
+    <!-- BOOK PAGE-BY-PAGE VIEW (Default, swipeable on phones!) -->
+    <section id="book-view" class="book-view" aria-label="Interactive page-by-page storybook">
+      <div class="page-progress-row">
+        <span class="page-counter" id="page-counter">Cover &bull; 1 / 13</span>
+        <div class="page-dots" id="page-dots" role="tablist" aria-label="Choose page"></div>
+      </div>
+
+      <article class="spread-card" id="active-spread-card">
+        <div class="spread-photo-wrap" id="swipe-zone">
+          <button type="button" class="photo-zoom-btn" id="active-zoom-btn" aria-label="Tap to view page full screen">
+            <img id="active-img" src="images/spread-00-cover.jpg" alt="Book cover of Fumikiri Kankan Kaan" />
+            <span class="zoom-tip" aria-hidden="true">Tap to zoom</span>
+          </button>
+        </div>
+
+        <!-- Read-Aloud & Train Sound Controls for Current Page -->
+        <div class="read-controls" role="group" aria-label="Read aloud and play page sound">
+          <button type="button" id="btn-read-both" class="read-btn read-btn--primary">
+            &#128266; Read JP + EN
+          </button>
+          <button type="button" id="btn-read-jp" class="read-btn read-btn--jp">
+            &#127471;&#127477; 日本語
+          </button>
+          <button type="button" id="btn-read-en" class="read-btn read-btn--en">
+            &#127482;&#127480; English
+          </button>
+          <button type="button" id="btn-page-sound" class="read-btn read-btn--train">
+            &#128642; Page Sound
+          </button>
+          <button type="button" id="btn-auto-play" class="read-btn read-btn--auto" aria-pressed="false">
+            &#9654; Auto Story
+          </button>
+        </div>
+
+        <!-- Bilingual Story Text -->
+        <div class="text-panel">
+          <p class="story-jp" id="active-jp" lang="ja"></p>
+          <p class="story-romaji" id="active-romaji"></p>
+          <p class="story-en" id="active-en" lang="en"></p>
+          <p class="story-note" id="active-note"></p>
+        </div>
+      </article>
+
+      <!-- Big Thumb-Friendly Prev / Next Page Turn Bar -->
+      <nav class="turn-bar" aria-label="Page navigation">
+        <button type="button" id="btn-prev-page" class="turn-btn" disabled>
+          &#8592; Previous
+        </button>
+        <button type="button" id="btn-next-page" class="turn-btn turn-btn--next">
+          Next Page &#8594;
+        </button>
+      </nav>
+    </section>
+
+    <!-- ALL PAGES CONTINUOUS SCROLL VIEW -->
+    <section id="scroll-view" class="scroll-view" hidden aria-label="All book spreads in order">
+      <div id="scroll-list" class="scroll-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>ふみきり かんかん かーん</strong> &mdash; Personal Bilingual Interactive Edition &bull;
+      Swipe pages left/right on mobile, tap any picture to zoom, or press <strong>Read JP + EN</strong> to listen!
+    </p>
+  </footer>
+
+  <!-- Full-Screen Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-caption" hidden>
+    <div class="lb-scrim" data-lb-close></div>
+    <div class="lb-box">
+      <button type="button" id="lb-close" class="lb-close" aria-label="Close full screen">&times;</button>
+      <div class="lb-stage">
+        <button type="button" id="lb-prev" class="lb-arrow lb-arrow--prev" aria-label="Previous page">&#8249;</button>
+        <figure class="lb-fig">
+          <img id="lb-img" src="" alt="" />
+          <figcaption id="lb-caption" class="lb-caption"></figcaption>
+        </figure>
+        <button type="button" id="lb-next" class="lb-arrow lb-arrow--next" aria-label="Next page">&#8250;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

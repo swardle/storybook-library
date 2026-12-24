@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Three Little Pigs — Interactive Animated Storybook</title>
+  <meta
+    name="description"
+    content="An interactive illustrated storybook of The Three Little Pigs with eight animated scenes, read-aloud narration, and huff-and-puff sound effects."
+  />
+  <meta property="og:title" content="The Three Little Pigs — Interactive Storybook" />
+  <meta
+    property="og:description"
+    content="Follow the Three Little Pigs from Momma Pig's cottage through straw, sticks, bricks, and the chimney climax with interactive animations and sounds."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-rail" aria-hidden="true">
+    <div id="reading-progress" class="progress-fill"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-emblem" aria-hidden="true">&#128055;</span>
+        <span class="brand-copy">
+          <span class="brand-title">The Three Little Pigs</span>
+          <span class="brand-sub">Interactive Animated Storybook</span>
+        </span>
+      </a>
+
+      <nav class="chapter-strip" id="chapter-strip" aria-label="Story chapters"></nav>
+
+      <div class="header-tools" style="display:flex;align-items:center;gap:0.45rem;">
+        <a href="../" class="library-back-link" style="color:var(--ink-main);border-color:var(--border-strong);background:var(--bg-card);" title="Back to Storybook Library">&#8592; Library</a>
+        <button type="button" id="btn-view-toggle" class="pill-btn" title="Switch between Book View and Scroll All View">
+          <span id="view-label">All Scenes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <!-- Single-Page Interactive Book Mode (Default, Phone-Friendly) -->
+    <section id="book-mode" class="book-mode" aria-label="Interactive Three Little Pigs storybook">
+      <div class="meta-bar">
+        <span id="scene-badge" class="scene-badge">Scene 1 of 8</span>
+        <h1 id="scene-heading" class="scene-heading">Leaving Momma Pig&rsquo;s Cottage</h1>
+      </div>
+
+      <article class="story-card" id="active-card">
+        <!-- Animated Interactive SVG Stage -->
+        <div class="illustration-frame" id="swipe-stage">
+          <div id="scene-art" class="scene-art" aria-live="polite"></div>
+          <span class="tap-hint" id="tap-hint">Tap the action button below to animate!</span>
+        </div>
+
+        <!-- Action + Narration Controls -->
+        <div class="control-row" role="group" aria-label="Scene actions and read aloud">
+          <button type="button" id="btn-action" class="btn btn--action">
+            <span id="action-label">&#128075; Wave Goodbye!</span>
+          </button>
+          <button type="button" id="btn-reset-scene" class="btn btn--ghost" hidden>
+            &#8634; Replay
+          </button>
+          <button type="button" id="btn-read" class="btn btn--read">
+            &#128266; Read Aloud
+          </button>
+          <button type="button" id="btn-auto" class="btn btn--auto" aria-pressed="false">
+            &#9654; Auto Story
+          </button>
+        </div>
+
+        <!-- Storybook Prose -->
+        <div class="prose-box">
+          <p id="scene-text" class="story-prose"></p>
+          <p id="scene-quote" class="story-quote" hidden></p>
+        </div>
+      </article>
+
+      <!-- Big Thumb-Friendly Page Turn Buttons -->
+      <nav class="turn-nav" aria-label="Page navigation">
+        <button type="button" id="btn-prev" class="turn-btn" disabled>&#8592; Previous</button>
+        <button type="button" id="btn-next" class="turn-btn turn-btn--next">Next Scene &#8594;</button>
+      </nav>
+    </section>
+
+    <!-- All-Scenes Scroll Mode -->
+    <section id="scroll-mode" class="scroll-mode" hidden aria-label="All eight scenes of The Three Little Pigs">
+      <div class="scroll-intro">
+        <p class="scroll-kicker">Classic English Folk Tale &bull; Eight Interactive Scenes</p>
+        <h2 class="scroll-title">The Three Little Pigs</h2>
+      </div>
+      <div id="scroll-container" class="scroll-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>The Three Little Pigs</strong> &mdash; Tap the action button on every scene to build houses, huff &amp; puff, and send the wolf flying out the chimney!
+    </p>
+  </footer>
+
+  <script src="art.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

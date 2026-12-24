@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunlit" data-font-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guri, Gura &amp; Neighbor Totoro — The Giant Forest Castella</title>
+  <meta
+    name="description"
+    content="An illustrated five-scene storybook blending Guri and Gura with My Neighbor Totoro: a giant egg, a rainy-day leaf umbrella, and the fluffiest castella pancake in the camphor woods."
+  />
+  <meta property="og:title" content="Guri, Gura & Neighbor Totoro — The Giant Forest Castella" />
+  <meta
+    property="og:description"
+    content="Five original watercolor picture-book scenes and four cozy chapters beneath the ancient camphor tree."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/plate-1-giant-egg.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Firefly Layer (Visible in Firefly Dusk Mode) -->
+  <div class="firefly-field" aria-hidden="true">
+    <span class="firefly"></span>
+    <span class="firefly"></span>
+    <span class="firefly"></span>
+    <span class="firefly"></span>
+    <span class="firefly"></span>
+    <span class="firefly"></span>
+    <span class="firefly"></span>
+    <span class="firefly"></span>
+  </div>
+
+  <!-- Reading Progress Ribbon -->
+  <div class="progress-rail" aria-hidden="true">
+    <div id="reading-progress" class="progress-bar"></div>
+  </div>
+
+  <!-- Woodland Picture-Book Top Navigation -->
+  <header class="woodland-header" id="top">
+    <div class="header-shell">
+      <a href="../" class="library-back-link" style="color:var(--ink-soft);border-color:var(--line-mat);" title="Back to Storybook Library">&#8592; Library</a>
+      <a href="#top" class="story-brand" aria-label="Guri, Gura and Neighbor Totoro home">
+        <span class="cap-dots" aria-hidden="true">
+          <span class="cap-dot cap-dot--guri"></span>
+          <span class="cap-dot cap-dot--gura"></span>
+        </span>
+        <span class="brand-name">Guri, Gura &amp; Totoro</span>
+      </a>
+
+      <nav class="scene-dots" aria-label="Jump to illustration">
+        <a href="#scene-1" class="scene-pill is-active" data-scene="scene-1">1</a>
+        <a href="#scene-2" class="scene-pill" data-scene="scene-2">2</a>
+        <a href="#scene-3" class="scene-pill" data-scene="scene-3">3</a>
+        <a href="#scene-4" class="scene-pill" data-scene="scene-4">4</a>
+        <a href="#scene-5" class="scene-pill" data-scene="scene-5">5</a>
+      </nav>
+
+      <div class="toolbar" role="group" aria-label="Reading preferences">
+        <button type="button" id="btn-size-down" class="tool-btn" aria-label="Smaller text" title="Smaller text">A&minus;</button>
+        <button type="button" id="btn-size-up" class="tool-btn" aria-label="Larger text" title="Larger text">A+</button>
+        <button type="button" id="btn-mode-toggle" class="tool-btn tool-btn--mode" aria-label="Switch to Firefly Dusk mode" title="Toggle Sunlit / Firefly Dusk">
+          <span class="mode-glyph mode-glyph--sun" aria-hidden="true">&#9728;</span>
+          <span class="mode-glyph mode-glyph--dusk" aria-hidden="true">&#10023;</span>
+          <span class="mode-text" id="mode-label">Firefly Dusk</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="book-stage" id="book-main">
+    <!-- Storybook Cover Title -->
+    <section class="cover-intro reveal">
+      <p class="kicker">A Summer Woodland Picture Book</p>
+      <h1 class="book-title">Guri, Gura &amp; Neighbor Totoro</h1>
+      <p class="book-deck">
+        The tale of a giant egg, a rainy-day leaf umbrella, and the fluffiest castella pancake in the camphor forest
+      </p>
+      <div class="leaf-ornament" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 17V7" />
+          <path d="M20 11C15 11 11 7 11 3c4 0 8 3 9 8z" />
+          <path d="M20 11c5 0 9-4 9-8-4 0-8 3-9 8z" />
+        </svg>
+        <span></span>
+      </div>
+    </section>
+
+    <article class="story-stream" aria-label="Guri, Gura and Neighbor Totoro illustrated story">
+      <!-- PICTURE 1 -->
+      <figure class="picture-spread reveal" id="scene-1" data-index="0">
+        <div class="spread-frame">
+          <button
+            type="button"
+            class="spread-button"
+            data-lightbox-index="0"
+            aria-label="Inspect Scene 1: Guri and Gura discover the giant egg beside sleeping Totoro"
+          >
+            <img
+              src="images/plate-1-giant-egg.jpg"
+              alt="Two tiny brown field mice in red and blue pointed caps holding a basket of acorns gaze at a giant cream egg in clover beside a huge fluffy grey forest spirit sleeping in the roots of a mossy camphor tree"
+              width="1344"
+              height="756"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="zoom-badge" aria-hidden="true">Tap to expand</span>
+          </button>
+        </div>
+        <figcaption class="spread-caption">
+          <span class="scene-tag scene-tag--guri">Scene 1</span>
+          <span class="caption-text">A giant gleaming egg—and a very big, sleepy neighbor—under the camphor tree.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 1 (Between Picture 1 & Picture 2) -->
+      <section class="story-chapter reveal" aria-label="Chapter 1: The Discovery Beneath the Camphor Tree">
+        <p class="chapter-text">
+          Our names are Guri and Gura, and in all the wide green woods nothing makes us happier than cooking and eating! One bright summer morning, with our wicker basket brimming with glossy acorns, we wandered deeper than ever before until we reached the mossy roots of the oldest camphor tree in the valley. Right there in a cushion of white clover sat an egg taller than both of us put together—and curled just behind it, snoring softly like a warm summer breeze, was a gigantic, fluffy grey forest spirit. One round curious eye blinked open as we gasped in delight. &ldquo;Oh, Gura!&rdquo; whispered Guri, tapping his red cap. &ldquo;If we bake this egg into a giant golden castella pancake, there will be more than enough to share with our new neighbor too!&rdquo;
+        </p>
+      </section>
+
+      <!-- PICTURE 2 -->
+      <figure class="picture-spread reveal" id="scene-2" data-index="1">
+        <div class="spread-frame">
+          <button
+            type="button"
+            class="spread-button"
+            data-lightbox-index="1"
+            aria-label="Inspect Scene 2: Walking through a summer sun-shower under Totoro's giant leaf umbrella"
+          >
+            <img
+              src="images/plate-2-umbrella-walk.jpg"
+              alt="The giant fluffy grey forest spirit walks cheerfully holding a huge green lotus leaf umbrella over the two tiny red- and blue-capped mice carrying a big black frying pan through a sparkling summer rain shower while tiny white and blue spirits splash behind"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="zoom-badge" aria-hidden="true">Tap to expand</span>
+          </button>
+        </div>
+        <figcaption class="spread-caption">
+          <span class="scene-tag scene-tag--gura">Scene 2</span>
+          <span class="caption-text">A giant lotus-leaf umbrella keeps the frying pan dry through a summer sun-shower.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 2 (Between Picture 2 & Picture 3) -->
+      <section class="story-chapter reveal" aria-label="Chapter 2: The Frying Pan Parade">
+        <p class="chapter-text">
+          The egg was far too big to roll home, so we decided to bring our whole kitchen straight into the woods instead. Just as we hurried back along the hydrangea path lugging our biggest cast-iron frying pan, a sparkling sun-shower began to drum across the treetops. Before a single raindrop could spot our whiskers, a wide emerald lotus leaf rose above our heads like a roof! Totoro walked right beside us with a joyful grin, carrying a whole basket of wooden bowls, fresh milk, sweet creamery butter, and golden wildflower honey in one furry paw, while a trail of tiny white and blue forest spirits splashed happily through the puddles behind our boots.
+        </p>
+      </section>
+
+      <!-- PICTURE 3 -->
+      <figure class="picture-spread reveal" id="scene-3" data-index="2">
+        <div class="spread-frame">
+          <button
+            type="button"
+            class="spread-button"
+            data-lightbox-index="2"
+            aria-label="Inspect Scene 3: Whisking golden castella batter together in the sunlit clearing"
+          >
+            <img
+              src="images/plate-3-mixing-batter.jpg"
+              alt="Guri in red and Gura in blue stand on tree stumps briskly whisking a giant ceramic mixing bowl of creamy batter while Totoro pours golden yolk from the giant eggshell and little forest spirits and soot sprites stack twigs for the hearth fire"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="zoom-badge" aria-hidden="true">Tap to expand</span>
+          </button>
+        </div>
+        <figcaption class="spread-caption">
+          <span class="scene-tag scene-tag--moss">Scene 3</span>
+          <span class="caption-text">Whisks flying, twigs crackling, and the richest golden yolk in the whole forest.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 3 (Between Picture 3 & Picture 4) -->
+      <section class="story-chapter reveal" aria-label="Chapter 3: Whisking the Golden Batter">
+        <p class="chapter-text">
+          Soon the mossy clearing buzzed like the cheeriest bakery in Japan. Little white and blue forest spirits carried armfuls of dry cedar twigs while darting soot sprites stacked neat bundles beside our stone hearth until a warm fire crackled beneath the giant skillet. Climbing onto two handy tree stumps, Guri and Gura gripped their tall wire whisks and sang as they stirred flour, honey, and milk into silky ribbons. With careful gentleness, Totoro cracked the enormous shell and poured a waterfall of sunny golden yolk right into the bowl—swishing and whipping until the batter puffed up like sweet summer clouds.
+        </p>
+      </section>
+
+      <!-- PICTURE 4 -->
+      <figure class="picture-spread reveal" id="scene-4" data-index="3">
+        <div class="spread-frame">
+          <button
+            type="button"
+            class="spread-button"
+            data-lightbox-index="3"
+            aria-label="Inspect Scene 4: Lifting the skillet lid to reveal the giant golden castella pancake"
+          >
+            <img
+              src="images/plate-4-castella-reveal.jpg"
+              alt="Guri, Gura, and Totoro lift the heavy lid off the giant cast-iron pan over the stone fire, revealing a towering fluffy golden castella sponge pancake steaming into the sunbeams as squirrels, rabbits, a fox, tiny spirits, and soot sprites peek from the trees"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="zoom-badge" aria-hidden="true">Tap to expand</span>
+          </button>
+        </div>
+        <figcaption class="spread-caption">
+          <span class="scene-tag scene-tag--honey">Scene 4</span>
+          <span class="caption-text">The lid lifts—and a towering cloud of honey-gold castella perfumes the entire valley!</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 4 (Between Picture 4 & Picture 5) -->
+      <section class="story-chapter reveal" aria-label="Chapter 4: The Sweetest Scent in the Woods">
+        <p class="chapter-text">
+          Before long, an irresistible scent of toasted vanilla, warm butter, and wildflower honey drifted through every fern and cedar bough. Squirrels scampered down mossy trunks, curious rabbits twitched their noses, a red fox peered from the bracken, and soot sprites bounced along the branches overhead. On the count of three—<em class="story-chorus">one, two, lift!</em>—Guri, Gura, and Totoro raised the heavy iron lid together. Rising tall and proud from the glowing skillet was the grandest, fluffiest, honey-brown castella pancake anyone in the forest had ever seen, sending ribbons of warm sweet steam curling straight into the golden afternoon sunbeams.
+        </p>
+      </section>
+
+      <!-- PICTURE 5 -->
+      <figure class="picture-spread reveal" id="scene-5" data-index="4">
+        <div class="spread-frame">
+          <button
+            type="button"
+            class="spread-button"
+            data-lightbox-index="4"
+            aria-label="Inspect Scene 5: Twilight castella picnic under the firefly-lit camphor tree"
+          >
+            <img
+              src="images/plate-5-twilight-feast.jpg"
+              alt="Under a twilight forest glowing with golden fireflies, Totoro, Guri, Gura, miniature forest spirits, and squirrels share thick fluffy slices of castella cake and warm cups of milk on a picnic blanket next to a charming wooden-wheeled wagon built from the giant empty eggshell"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="zoom-badge" aria-hidden="true">Tap to expand</span>
+          </button>
+        </div>
+        <figcaption class="spread-caption">
+          <span class="scene-tag scene-tag--dusk">Scene 5</span>
+          <span class="caption-text">Fireflies, warm milk, fluffy castella slices—and one brand-new eggshell wagon for the ride home.</span>
+        </figcaption>
+      </figure>
+    </article>
+
+    <!-- Cozy Storybook Ending -->
+    <footer class="book-colophon reveal">
+      <div class="leaf-ornament" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 17V7" />
+          <path d="M20 11C15 11 11 7 11 3c4 0 8 3 9 8z" />
+          <path d="M20 11c5 0 9-4 9-8-4 0-8 3-9 8z" />
+        </svg>
+        <span></span>
+      </div>
+      <p class="colophon-line">Not a single crumb was left—only full bellies, glowing fireflies, and a shiny new eggshell cart.</p>
+      <p class="colophon-note">
+        A whimsical picture-book homage inspired by Rieko Nakagawa &amp; Yuriko Yamawaki&rsquo;s <em>Guri and Gura</em> and Hayao Miyazaki&rsquo;s <em>My Neighbor Totoro</em>.
+      </p>
+      <div class="colophon-actions">
+        <a href="#top" class="pill-action">Read again from Scene 1 &uarr;</a>
+        <button type="button" id="btn-footer-dusk" class="pill-action pill-action--soft">Switch to Firefly Dusk &#10023;</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Plate Lightbox -->
+  <div
+    class="lightbox"
+    id="plate-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    hidden
+  >
+    <div class="lightbox-scrim" data-lightbox-close></div>
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close full-screen illustration">&times;</button>
+      <div class="lightbox-row">
+        <button type="button" class="lightbox-arrow lightbox-arrow--prev" id="lightbox-prev" aria-label="Previous scene">&#8249;</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+          <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-arrow lightbox-arrow--next" id="lightbox-next" aria-label="Next scene">&#8250;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

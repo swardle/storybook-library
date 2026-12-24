@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Storybook Library — Warm Illustrated Bookshelf Hub
+   ========================================================================== */
+
+:root {
+  --bg-page: hsl(40, 44%, 95%);
+  --bg-card: hsl(42, 60%, 99%);
+  --bg-soft: hsl(39, 32%, 90%);
+
+  --ink-main: hsl(26, 28%, 16%);
+  --ink-soft: hsl(28, 16%, 36%);
+  --ink-muted: hsl(30, 12%, 52%);
+
+  --pine: hsl(152, 34%, 25%);
+  --moss: hsl(136, 34%, 29%);
+  --brick: hsl(11, 62%, 45%);
+  --signal: hsl(38, 86%, 40%);
+
+  --border-soft: hsla(28, 28%, 24%, 0.12);
+  --border-frame: hsla(28, 28%, 24%, 0.22);
+  --shadow-card:
+    0 3px 10px hsla(26, 28%, 14%, 0.05),
+    0 20px 44px -18px hsla(26, 30%, 14%, 0.14);
+  --shadow-hover:
+    0 6px 16px hsla(26, 28%, 14%, 0.08),
+    0 28px 54px -16px hsla(26, 30%, 14%, 0.22);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-ui: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--ink-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.library-hero {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.4rem, 6vw, 4.4rem) 1.25rem clamp(1.5rem, 3.5vw, 2.4rem);
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.hero-kicker {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 3.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink-main);
+}
+
+.hero-lead {
+  margin: 0.95rem auto 0;
+  max-width: 38rem;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.hero-rule {
+  margin: 1.65rem auto 0;
+  max-width: 14rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--brick);
+}
+
+.hero-rule span:not(.rule-star) {
+  flex: 1;
+  height: 1px;
+  background: var(--border-frame);
+}
+
+.rule-star {
+  font-size: 0.9rem;
+}
+
+/* Bookshelf Grid */
+.shelf-stage {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem 3rem;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.6vw, 1.85rem);
+}
+
+.book-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-frame);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: hsla(28, 28%, 24%, 0.34);
+}
+
+.book-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.book-link:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: -3px;
+}
+
+.cover-mat {
+  padding: 0.75rem 0.75rem 0;
+  background: var(--bg-card);
+}
+
+.cover-mat img,
+.cover-svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 11px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-soft);
+  transition: transform 0.55s var(--ease-out);
+}
+
+.cover-mat--contain img {
+  object-fit: contain;
+  background: hsl(42, 34%, 92%);
+}
+
+.book-card:hover .cover-mat img,
+.book-card:hover .cover-svg {
+  transform: scale(1.015);
+}
+
+.book-body {
+  padding: 1.05rem 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.tag {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+
+.tag--pine { color: var(--pine); background: hsl(152, 34%, 91%); }
+.tag--moss { color: var(--moss); background: hsl(136, 36%, 91%); }
+.tag--signal { color: hsl(34, 80%, 32%); background: hsl(46, 92%, 88%); }
+.tag--brick { color: var(--brick); background: hsl(11, 68%, 92%); }
+
+.tag-detail {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.book-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.5vw, 1.62rem);
+  line-height: 1.2;
+  color: var(--ink-main);
+}
+
+.book-blurb {
+  margin: 0.55rem 0 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.open-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--pine);
+}
+
+.book-card:hover .open-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.library-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0.5rem 1rem 2.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 760px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shelf-stage {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
