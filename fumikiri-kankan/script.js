@@ -2,7 +2,7 @@
   "use strict";
 
   /* ========================================================================
-     1. Complete 13-Spread Book Data (Japanese + Romaji + English + Audio)
+     1. Complete 14-Spread Book Data (Cover through Page 26 in exact order)
      ======================================================================== */
   const SPREADS = [
     {
@@ -50,8 +50,19 @@
       sound: "gatesUpThenBell",
     },
     {
+      label: "Pages 8–9",
+      img: "images/spread-04-p8-9.jpg",
+      jp: "ととん、ととん、どどん、ととん、ととん、どどん。あかい きゅうこうれっしゃが きたー！",
+      romaji: "Toton, toton, dodon, toton, toton, dodon! Akai kyuukou ressha ga kitaa!",
+      en: "Rum-tum, rum-tum, ba-boom! Here comes the red express train!",
+      note: "Look inside the bright red express cars—bears, rabbits, and friends wave as it zooms from left to right!",
+      gate: "down",
+      arrow: "right",
+      sound: "redExpress",
+    },
+    {
       label: "Pages 10–11",
-      img: "images/spread-04-p10-11.jpg",
+      img: "images/spread-05-p10-11.jpg",
       jp: "かん、かん、かん、かん！また けいほうが なりだしました。",
       romaji: "Kan, kan, kan, kan! Mata keihou ga naridashimashita.",
       en: "Clang, clang, clang, clang! The alarm is ringing again—and BOTH arrows are lit up!",
@@ -62,7 +73,7 @@
     },
     {
       label: "Pages 12–13",
-      img: "images/spread-05-p12-13.jpg",
+      img: "images/spread-06-p12-13.jpg",
       jp: "たったーん、たったーん、みどりの かくえきていしゃ。ととん、ととん、ととん、おれんじの つうきんかいそく。すれちがいます、ぼしゅっ！",
       romaji: "Tattaan, tattaan, midori no kakueki teisha. Toton, toton, toton, orenji no tsuukin kaisoku. Surechigaimasu—boshu!",
       en: "Clack-clack, clack-clack—the green local train! Rum-tum, rum-tum—the orange commuter rapid! They zoom past each other—WHOOSH!",
@@ -73,7 +84,7 @@
     },
     {
       label: "Pages 14–15",
-      img: "images/spread-06-p14-15.jpg",
+      img: "images/spread-07-p14-15.jpg",
       jp: "うぃーいーん、しゃだんきが あがりました。どうぶつや くるまが ふみきりを わたります。",
       romaji: "Wiiiin, shadanki ga agarimashita. Doubutsu ya kuruma ga fumikiri wo watarimasu.",
       en: "Whirrrrr—the crossing gates are up! Animals, bikes, cars, and the pink rainbow bus cross the tracks!",
@@ -84,7 +95,7 @@
     },
     {
       label: "Pages 16–17",
-      img: "images/spread-07-p16-17.jpg",
+      img: "images/spread-08-p16-17.jpg",
       jp: "きゅうかい かんかん、きゅうかんちょう。どんな でんしゃが くるのかな？",
       romaji: "Kyuukai kankan, kyuukanchou. Donna densha ga kuru no kana?",
       en: "Nine clangs of the bell—clang, clang, says the myna bird! What kind of train is coming next?",
@@ -95,7 +106,7 @@
     },
     {
       label: "Pages 18–19",
-      img: "images/spread-08-p18-19.jpg",
+      img: "images/spread-09-p18-19.jpg",
       jp: "たったん たたーん、たったん たたーん。ゆっくり、ゆっくり、とっきゅうれっしゃが ふみきり つうか。",
       romaji: "Tattan tataan, tattan tataan. Yukkuri, yukkuri, tokkyuu ressha ga fumikiri tsuuka.",
       en: "Clack-clack, claaaack! Slowly and smoothly, the white-and-red limited express train glides through the crossing!",
@@ -106,7 +117,7 @@
     },
     {
       label: "Pages 20–21",
-      img: "images/spread-09-p20-21.jpg",
+      img: "images/spread-10-p20-21.jpg",
       jp: "こんどは しんかんせん！ことん ことんこ、とんこ とんこ。でんしゃ いっぱい みたね。そろそろ おうちに かえろうか。",
       romaji: "Kondo wa Shinkansen! Koton kotonko, tonko tonko. Densha ippai mita ne. Sorosoro ouchi ni kaerou ka.",
       en: "Now it's the Shinkansen bullet train! Clickety-clack, clickety-clack! We saw so many trains—shall we head home soon?",
@@ -117,7 +128,7 @@
     },
     {
       label: "Pages 22–23",
-      img: "images/spread-10-p22-23.jpg",
+      img: "images/spread-11-p22-23.jpg",
       jp: "ばす、しょうぼうしゃ、おーとばい、きっちんかー、ようちえんばす、たくしーも、ふみきりを わたります。",
       romaji: "Basu, shoubousha, ootobai, kicchinkaa, youchien basu, takushii mo, fumikiri wo watarimasu.",
       en: "City bus, fire engine, motorbike, food truck, kindergarten bus, and taxi too—everyone crosses the railroad crossing!",
@@ -128,7 +139,7 @@
     },
     {
       label: "Pages 24–25",
-      img: "images/spread-11-p24-25.jpg",
+      img: "images/spread-12-p24-25.jpg",
       jp: "かん、かん、かん、かん！しゃだんきが おりると、でんしゃが ふみきりを つうかします。しんかんせん、かもつれっしゃ、えきに ていしゃちゅうの でんしゃ、きいろい ほせんしゃりょうも みえます。",
       romaji: "Kan, kan, kan, kan! Shadanki ga oriru to, densha ga fumikiri wo tsuuka shimasu. Shinkansen, kamotsu ressha, eki ni teishachuu no densha, kiiroi hosen sharyou mo miemasu.",
       en: "Clang, clang, clang, clang! When the gates lower, trains rush through—the Shinkansen, a freight train, a local train at the station, and even the yellow track-inspection train!",
@@ -139,7 +150,7 @@
     },
     {
       label: "Page 26",
-      img: "images/spread-12-p26-sunset.jpg",
+      img: "images/spread-13-p26-sunset.jpg",
       jp: "ふみきりさん、ばいばーい。また あした！",
       romaji: "Fumikiri-san, baibaai! Mata ashita!",
       en: "Bye-bye, Mr. Railroad Crossing! See you tomorrow!",
@@ -595,6 +606,25 @@
             vvvfEnd: 240,
             vvvfGain: 0.065,
             rumbleGain: 0.55,
+            withBell: true,
+          });
+          return;
+        case "redExpress":
+          this.playTrainHorn(0.08);
+          this.playTrainPass({
+            label: "🚆 ととん どどん! Red Express Train rushing past!",
+            duration: 5.2,
+            panFrom: -0.9,
+            panTo: 0.9,
+            rumbleFreqStart: 175,
+            rumbleFreqPeak: 660,
+            rumbleFreqEnd: 140,
+            clackInterval: 0.28,
+            clackPitch: 170,
+            vvvfStart: 360,
+            vvvfEnd: 230,
+            vvvfGain: 0.065,
+            rumbleGain: 0.58,
             withBell: true,
           });
           return;
@@ -1082,13 +1112,13 @@
         </div>
         <div class="read-controls">
           <button type="button" class="read-btn read-btn--primary" data-scroll-read="${i}" data-lang="both">&#128266; Read JP + EN</button>
-          <button type="button" class="read-btn read-btn--jp" data-scroll-read="${i}" data-lang="jp">&#127471;&#127477; 日本語</button>
+          <button type="button" class="read-btn read-btn--jp notranslate" translate="no" data-scroll-read="${i}" data-lang="jp">&#127471;&#127477; 日本語</button>
           <button type="button" class="read-btn read-btn--en" data-scroll-read="${i}" data-lang="en">&#127482;&#127480; English</button>
           <button type="button" class="read-btn read-btn--train" data-scroll-snd="${i}">&#128642; Train Sound</button>
         </div>
         <div class="text-panel">
-          <p class="story-jp" lang="ja">${s.jp}</p>
-          <p class="story-romaji">${s.romaji}</p>
+          <p class="story-jp notranslate" lang="ja" translate="no">${s.jp}</p>
+          <p class="story-romaji notranslate" translate="no">${s.romaji}</p>
           <p class="story-en" lang="en">${s.en}</p>
           <p class="story-note">${s.note}</p>
         </div>

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ふみきり かんかん かーん — Fumikiri Kankan Kaan Interactive Storybook</title>
   <meta
@@ -59,7 +60,7 @@
         </div>
         <div>
           <h1 class="book-heading">
-            <span class="jp-title">ふみきり かんかん かーん</span>
+            <span class="jp-title notranslate" lang="ja" translate="no">ふみきり かんかん かーん</span>
             <span class="en-subtitle">Railroad Crossing &bull; Bilingual Audio Book</span>
           </h1>
         </div>
@@ -81,11 +82,11 @@
   <section class="soundboard-wrap" aria-label="Train and railroad crossing soundboard">
     <div class="soundboard-inner">
       <div class="soundboard-head">
-        <span class="sb-title">Train Soundboard &bull; でんしゃのおと</span>
+        <span class="sb-title notranslate" translate="no">Train Soundboard &bull; でんしゃのおと</span>
         <span class="sb-status" id="audio-status">Tap any button for real train sounds</span>
       </div>
       <div class="sound-pills">
-        <button type="button" class="snd-btn snd-btn--bell" id="snd-bell" data-sound="bellToggle">
+        <button type="button" class="snd-btn snd-btn--bell notranslate" id="snd-bell" data-sound="bellToggle" translate="no">
           <span class="snd-ico" aria-hidden="true">&#128276;</span>
           <span class="snd-lbl">カンカン Bell</span>
         </button>
@@ -122,7 +123,7 @@
     <!-- BOOK PAGE-BY-PAGE VIEW (Default, swipeable on phones!) -->
     <section id="book-view" class="book-view" aria-label="Interactive page-by-page storybook">
       <div class="page-progress-row">
-        <span class="page-counter" id="page-counter">Cover &bull; 1 / 13</span>
+        <span class="page-counter" id="page-counter">Cover &bull; 1 / 14</span>
         <div class="page-dots" id="page-dots" role="tablist" aria-label="Choose page"></div>
       </div>
 
@@ -139,7 +140,7 @@
           <button type="button" id="btn-read-both" class="read-btn read-btn--primary">
             &#128266; Read JP + EN
           </button>
-          <button type="button" id="btn-read-jp" class="read-btn read-btn--jp">
+          <button type="button" id="btn-read-jp" class="read-btn read-btn--jp notranslate" translate="no">
             &#127471;&#127477; 日本語
           </button>
           <button type="button" id="btn-read-en" class="read-btn read-btn--en">
@@ -155,8 +156,8 @@
 
         <!-- Bilingual Story Text -->
         <div class="text-panel">
-          <p class="story-jp" id="active-jp" lang="ja"></p>
-          <p class="story-romaji" id="active-romaji"></p>
+          <p class="story-jp notranslate" id="active-jp" lang="ja" translate="no"></p>
+          <p class="story-romaji notranslate" id="active-romaji" translate="no"></p>
           <p class="story-en" id="active-en" lang="en"></p>
           <p class="story-note" id="active-note"></p>
         </div>

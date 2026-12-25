@@ -709,6 +709,13 @@ body.hide-romaji .story-romaji {
 @media (max-width: 640px) {
   .header-inner {
     padding: 0.45rem 0.75rem;
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .mini-signal {
