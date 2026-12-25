@@ -74,28 +74,67 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
+  const editionBtns = Array.from(document.querySelectorAll(".edition-btn"));
+  const editionNote = document.getElementById("edition-note");
+  const plateImgs = Array.from(document.querySelectorAll(".story-plate img[data-file]"));
+  const editionMeta = {
+    openai: {
+      note: "Showing painterly watercolor plates by OpenAI (gpt-image-2.6-sunburst)",
+      w: 1350,
+      h: 900,
+    },
+    gemini: {
+      note: "Showing pen-and-ink watercolor plates by Gemini (gemini-3-pro-image)",
+      w: 1376,
+      h: 768,
+    },
+  };
+  function applyEdition(ed) {
+    const next = ed === "gemini" ? "gemini" : "openai";
+    const meta = editionMeta[next];
+    plateImgs.forEach((img) => {
+      img.setAttribute("src", `images/${next}/${img.dataset.file}`);
+      img.setAttribute("width", String(meta.w));
+      img.setAttribute("height", String(meta.h));
+    });
+    editionBtns.forEach((btn) => {
+      const active = btn.dataset.edition === next;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (editionNote) editionNote.textContent = meta.note;
+    try { localStorage.setItem("christmas-edition", next); } catch (_) {}
+  }
+  editionBtns.forEach((btn) => btn.addEventListener("click", () => applyEdition(btn.dataset.edition)));
+  try {
+    const savedEd = localStorage.getItem("christmas-edition");
+    if (savedEd === "gemini" || savedEd === "openai") applyEdition(savedEd);
+  } catch (_) {}
+
   const lightbox = document.getElementById("plate-lightbox");
   const lbImg = document.getElementById("lightbox-img");
   const lbCap = document.getElementById("lightbox-caption");
   const triggers = Array.from(document.querySelectorAll(".plate-trigger"));
-  const data = triggers.map((t) => {
-    const img = t.querySelector("img");
-    const cap = t.closest(".story-plate")?.querySelector(".plate-caption");
+  function getPlateData(i) {
+    const t = triggers[i];
+    const img = t?.querySelector("img");
+    const cap = t?.closest(".story-plate")?.querySelector(".plate-caption");
     return {
       src: img ? img.getAttribute("src") : "",
       alt: img ? img.getAttribute("alt") : "",
       caption: cap ? cap.textContent.replace(/\s+/g, " ").trim() : "",
     };
-  });
+  }
 
   let activeIdx = 0;
   let lastTrigger = null;
   function show(i) {
-    if (!data.length) return;
-    activeIdx = (i + data.length) % data.length;
-    lbImg.src = data[activeIdx].src;
-    lbImg.alt = data[activeIdx].alt;
-    lbCap.textContent = data[activeIdx].caption;
+    if (!triggers.length) return;
+    activeIdx = (i + triggers.length) % triggers.length;
+    const item = getPlateData(activeIdx);
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    lbCap.textContent = item.caption;
   }
   function close() {
     if (!lightbox || lightbox.hidden) return;

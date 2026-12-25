@@ -69,6 +69,14 @@
         </svg>
         <span></span>
       </div>
+      <div class="edition-bar" aria-label="Illustration edition selector">
+        <span class="edition-label">Compare Illustration Editions</span>
+        <div class="edition-switcher" role="group" aria-label="Choose illustration model">
+          <button type="button" class="edition-btn is-active" data-edition="openai" aria-pressed="true">OpenAI Edition</button>
+          <button type="button" class="edition-btn" data-edition="gemini" aria-pressed="false">Gemini Edition</button>
+        </div>
+        <p class="edition-note" id="edition-note">Showing painterly watercolor plates by OpenAI (gpt-image-2.6-sunburst)</p>
+      </div>
     </section>
 
     <article class="story-flow" aria-label="A Cozy Christmas Eve Story">
@@ -78,6 +86,7 @@
           <button type="button" class="plate-trigger" data-lightbox-index="0" aria-label="Enlarge Plate I: Candlelight across the snowy village">
             <img
               src="images/openai/christmas-1-snowy-village.jpg"
+              data-file="christmas-1-snowy-village.jpg"
               alt="A tranquil snow-blanketed evergreen village on Christmas Eve with holly-wreathed doors and warm candlelight glowing from a cottage parlor window"
               width="1350"
               height="900"
@@ -106,6 +115,7 @@
           <button type="button" class="plate-trigger" data-lightbox-index="1" aria-label="Enlarge Plate II: Silver sleigh bells across the moonlit sky">
             <img
               src="images/openai/christmas-2-moonlit-sleigh.jpg"
+              data-file="christmas-2-moonlit-sleigh.jpg"
               alt="A carved crimson-and-gold sleigh pulled by reindeer gliding through a diamond-starred sky past the crescent moon above the glowing snow-covered village"
               width="1350"
               height="900"
@@ -134,6 +144,7 @@
           <button type="button" class="plate-trigger" data-lightbox-index="2" aria-label="Enlarge Plate III: Soft footsteps on the shingle roof">
             <img
               src="images/openai/christmas-3-rooftop-chimney.jpg"
+              data-file="christmas-3-rooftop-chimney.jpg"
               alt="Santa Claus with his velvet toy sack standing beside the warm brick chimney on the snowy stone cottage roof while his sleigh and reindeer rest gently in the snow"
               width="1350"
               height="900"
@@ -162,6 +173,7 @@
           <button type="button" class="plate-trigger" data-lightbox-index="3" aria-label="Enlarge Plate IV: Filled stockings and twinkling hearth">
             <img
               src="images/openai/christmas-4-warm-hearth.jpg"
+              data-file="christmas-4-warm-hearth.jpg"
               alt="Inside the glowing stone-hearth parlor with plump knitted stockings filled with mandarins and wooden toys, a gingerbread cookie and milk beside a tartan armchair, and ribboned presents beneath the candlelit tree"
               width="1350"
               height="900"
@@ -190,6 +202,7 @@
           <button type="button" class="plate-trigger" data-lightbox-index="4" aria-label="Enlarge Plate V: Rosy-gold Christmas morning dawn over the snowy village">
             <img
               src="images/openai/christmas-5-christmas-morning.jpg"
+              data-file="christmas-5-christmas-morning.jpg"
               alt="Rosy-gold Christmas morning sunrise breaking over the snow-covered mountain ridge and bathing the quiet stone cottages, pine valley, and church steeple in warm dawn light"
               width="1350"
               height="900"
