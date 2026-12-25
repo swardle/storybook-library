@@ -813,3 +813,82 @@ html[data-theme="dusk"] .mode-glyph--dusk {
   opacity: 1;
   transform: translateX(-1px);
 }
+
+/* ==========================================================================
+   Picture-First Read-Aloud Refinement (Preschool Storytime Layout)
+   ========================================================================== */
+:root {
+  --spread-max: 1060px;
+  --text-measure: 50ch;
+  --story-size: 1.24rem;
+  --story-leading: 1.72;
+}
+html[data-font-size="sm"] { --story-size: 1.12rem; }
+html[data-font-size="md"] { --story-size: 1.24rem; }
+html[data-font-size="lg"] { --story-size: 1.4rem; }
+
+.book-stage {
+  max-width: calc(var(--spread-max) + 2rem);
+  padding: clamp(1.35rem, 3.5vw, 2.5rem) 1rem clamp(2.5rem, 5vw, 4rem);
+}
+
+.cover-intro {
+  margin: 0 auto clamp(1.35rem, 3vw, 2.1rem);
+}
+
+.book-title {
+  font-size: clamp(2rem, 5vw, 3.45rem);
+}
+
+.book-deck {
+  margin-top: 0.65rem;
+  font-size: clamp(1.02rem, 2vw, 1.24rem);
+}
+
+.leaf-ornament {
+  margin-top: 1.15rem;
+}
+
+.spread-frame {
+  padding: clamp(0.35rem, 1vw, 0.72rem);
+}
+
+.spread-caption {
+  margin-top: 0.6rem;
+}
+
+.story-chapter {
+  max-width: var(--text-measure);
+  margin: clamp(1.2rem, 2.8vw, 1.85rem) auto clamp(2.1rem, 4.5vw, 3.1rem);
+  padding: 0 0.5rem;
+  text-align: center;
+}
+
+.chapter-text {
+  font-size: var(--story-size);
+  line-height: var(--story-leading);
+}
+
+.chapter-text::first-letter {
+  float: none;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+@media (max-width: 720px) {
+  .book-stage {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+  .spread-frame {
+    padding: 0.3rem;
+  }
+  .story-chapter {
+    padding: 0 0.45rem;
+    margin: 1rem auto 1.9rem;
+  }
+}

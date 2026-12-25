@@ -607,3 +607,84 @@ html[data-theme="evening"] .theme-icon--moon {
   .lightbox-nav--prev { left: 0.4rem; }
   .lightbox-nav--next { right: 0.4rem; }
 }
+
+/* ==========================================================================
+   Picture-First Read-Aloud Refinement (Preschool Storytime Layout)
+   ========================================================================== */
+:root {
+  --plate-max: 1060px;
+  --measure: 50ch;
+  --body-size: 1.24rem;
+  --body-line: 1.72;
+}
+html[data-font-size="sm"] { --body-size: 1.12rem; }
+html[data-font-size="md"] { --body-size: 1.24rem; }
+html[data-font-size="lg"] { --body-size: 1.4rem; }
+
+.storybook {
+  max-width: calc(var(--plate-max) + 2rem);
+  padding: clamp(1.35rem, 3.5vw, 2.5rem) 1rem clamp(2.5rem, 5vw, 4rem);
+}
+
+.title-block {
+  margin: 0 auto clamp(1.35rem, 3vw, 2.1rem);
+}
+
+.story-title {
+  font-size: clamp(2.05rem, 5.2vw, 3.6rem);
+}
+
+.story-subtitle {
+  margin-top: 0.65rem;
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+}
+
+.ornament-divider,
+.nordic-divider {
+  margin-top: 1.15rem;
+}
+
+.plate-mat {
+  padding: clamp(0.35rem, 1vw, 0.72rem);
+}
+
+.plate-caption {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+}
+
+.story-passage {
+  max-width: var(--measure);
+  margin: clamp(1.2rem, 2.8vw, 1.85rem) auto clamp(2.1rem, 4.5vw, 3.1rem);
+  padding: 0 0.5rem;
+  text-align: center;
+}
+
+.story-paragraph {
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+}
+
+.story-paragraph::first-letter {
+  float: none;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+@media (max-width: 720px) {
+  .storybook {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+  .plate-mat {
+    padding: 0.3rem;
+  }
+  .story-passage {
+    padding: 0 0.45rem;
+    margin: 1rem auto 1.9rem;
+  }
+}
