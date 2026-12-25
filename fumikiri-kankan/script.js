@@ -3,6 +3,7 @@
 
   /* ========================================================================
      1. Complete 14-Spread Book Data (Cover through Page 26 in exact order)
+        With authentic Japanese sound words + animated storytelling prosody beats
      ======================================================================== */
   const SPREADS = [
     {
@@ -10,154 +11,304 @@
       img: "images/spread-00-cover.jpg",
       jp: "ふみきり かんかん かーん",
       romaji: "Fumikiri kankan kaan!",
-      en: "Railroad Crossing: Clang, Clang, Claaang!",
+      en: "Fumikiri — kan, kan, kaaan!",
       note: "Papa Bear, Little Bear, Fox, Rabbits, and Giraffes wait at the crossing as the blue express arrives.",
       gate: "down",
       arrow: "left",
       sound: "bellBurst",
+      jpBeats: [
+        { t: "ふみきり！", rate: 0.96, pitch: 1.18, pause: 140 },
+        { t: "かん、かん、かーん！", rate: 0.9, pitch: 1.32, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Foo-mee-kee-ree!", rate: 0.96, pitch: 1.16, pause: 150 },
+        { t: "Kahn, kahn, kaaahn!", rate: 0.88, pitch: 1.32, pause: 0 },
+      ],
     },
     {
       label: "Pages 2–3",
       img: "images/spread-01-p2-3.jpg",
       jp: "カンカンカン。うぃーん、しゃだんきが おりてきます。でんしゃが くるよ。",
       romaji: "Kankan-kan! Wiiin, shadanki ga orite kimasu. Densha ga kuru yo.",
-      en: "Clang, clang, clang! Whirrr—the crossing gates are coming down. A train is coming!",
+      en: "Kan, kan, kan! Wiiiin — the crossing gates are coming down. Here comes a train!",
       note: "Stop at the yellow line! Never cross after the alarm starts ringing.",
       gate: "lowering",
       arrow: "left",
       sound: "gatesDown",
+      jpBeats: [
+        { t: "かん、かん、かん！", rate: 1.12, pitch: 1.34, pause: 160 },
+        { t: "うぃーん。", rate: 0.72, pitch: 0.92, pause: 120 },
+        { t: "しゃだんきが おりてきます。", rate: 0.94, pitch: 1.06, pause: 180 },
+        { t: "でんしゃが くるよ！", rate: 1.04, pitch: 1.28, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Kahn, kahn, kahn!", rate: 1.12, pitch: 1.32, pause: 150 },
+        { t: "Weeeeen!", rate: 0.72, pitch: 0.94, pause: 120 },
+        { t: "The crossing gates are coming down.", rate: 0.94, pitch: 1.04, pause: 170 },
+        { t: "Here comes a train!", rate: 1.08, pitch: 1.28, pause: 0 },
+      ],
     },
     {
       label: "Pages 4–5",
       img: "images/spread-02-p4-5.jpg",
       jp: "たたん、たたん、たたん。あおい かいそくれっしゃだ！",
       romaji: "Tatan, tatan, tatan! Aoi kaisoku ressha da!",
-      en: "Clack-clack, clack-clack, clack-clack! It's a blue rapid express train!",
+      en: "Ta-tan, ta-tan, ta-tan! It's a blue rapid express train!",
       note: "Look in the front cab window—the bird driver waves as the blue commuter train zooms past!",
       gate: "down",
       arrow: "left",
       sound: "rapidExpress",
+      jpBeats: [
+        { t: "たたん！たたん！たたん！", rate: 1.18, pitch: 1.22, pause: 150 },
+        { t: "あおい かいそくれっしゃだ！", rate: 1.02, pitch: 1.3, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Tah-tahn! Tah-tahn! Tah-tahn!", rate: 1.18, pitch: 1.22, pause: 150 },
+        { t: "It's a blue rapid express train!", rate: 1.05, pitch: 1.3, pause: 0 },
+      ],
     },
     {
       label: "Pages 6–7",
       img: "images/spread-03-p6-7.jpg",
       jp: "うぃーん、うぃーん、しゃだんきが あがります。かん、かん、かん、かん！けいほうが なりだしました。でんしゃが くるよ。",
       romaji: "Wiin, wiin, shadanki ga agarimasu. Kan, kan, kan, kan! Keihou ga naridashimashita. Densha ga kuru yo.",
-      en: "Whirrr, whirrr—the crossing gates rise up! Clang, clang, clang, clang! The alarm starts ringing again—a train is coming!",
+      en: "Wiin, wiin — the crossing gates go up! Kan, kan, kan, kan! The alarm started ringing again — here comes a train!",
       note: "Fox dashes across just in time, and now the red arrow points right!",
       gate: "raising",
       arrow: "right",
       sound: "gatesUpThenBell",
+      jpBeats: [
+        { t: "うぃーん、うぃーん。", rate: 0.78, pitch: 1.14, pause: 120 },
+        { t: "しゃだんきが あがります。", rate: 0.95, pitch: 1.08, pause: 240 },
+        { t: "かん、かん、かん、かん！", rate: 1.16, pitch: 1.36, pause: 140 },
+        { t: "けいほうが なりだしました。", rate: 1.02, pitch: 1.16, pause: 140 },
+        { t: "でんしゃが くるよ！", rate: 1.08, pitch: 1.3, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Weeen, weeen!", rate: 0.78, pitch: 1.16, pause: 120 },
+        { t: "The crossing gates go up!", rate: 0.98, pitch: 1.14, pause: 240 },
+        { t: "Kahn, kahn, kahn, kahn!", rate: 1.18, pitch: 1.36, pause: 140 },
+        { t: "The alarm started ringing again!", rate: 1.04, pitch: 1.18, pause: 140 },
+        { t: "Here comes a train!", rate: 1.08, pitch: 1.3, pause: 0 },
+      ],
     },
     {
       label: "Pages 8–9",
       img: "images/spread-04-p8-9.jpg",
       jp: "ととん、ととん、どどん、ととん、ととん、どどん。あかい きゅうこうれっしゃが きたー！",
       romaji: "Toton, toton, dodon, toton, toton, dodon! Akai kyuukou ressha ga kitaa!",
-      en: "Rum-tum, rum-tum, ba-boom! Here comes the red express train!",
+      en: "To-ton, to-ton, do-don! To-ton, to-ton, do-don! Here comes the red express train!",
       note: "Look inside the bright red express cars—bears, rabbits, and friends wave as it zooms from left to right!",
       gate: "down",
       arrow: "right",
       sound: "redExpress",
+      jpBeats: [
+        { t: "ととん、ととん、", rate: 1.16, pitch: 1.2, pause: 60 },
+        { t: "どどん！", rate: 0.92, pitch: 0.86, pause: 100 },
+        { t: "ととん、ととん、", rate: 1.16, pitch: 1.2, pause: 60 },
+        { t: "どどん！", rate: 0.92, pitch: 0.86, pause: 160 },
+        { t: "あかい きゅうこうれっしゃが きたー！", rate: 1.04, pitch: 1.32, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Toh-tohn, toh-tohn,", rate: 1.16, pitch: 1.2, pause: 60 },
+        { t: "doh-dohn!", rate: 0.9, pitch: 0.85, pause: 100 },
+        { t: "Toh-tohn, toh-tohn,", rate: 1.16, pitch: 1.2, pause: 60 },
+        { t: "doh-dohn!", rate: 0.9, pitch: 0.85, pause: 160 },
+        { t: "Here comes the red express train!", rate: 1.08, pitch: 1.32, pause: 0 },
+      ],
     },
     {
       label: "Pages 10–11",
       img: "images/spread-05-p10-11.jpg",
       jp: "かん、かん、かん、かん！また けいほうが なりだしました。",
       romaji: "Kan, kan, kan, kan! Mata keihou ga naridashimashita.",
-      en: "Clang, clang, clang, clang! The alarm is ringing again—and BOTH arrows are lit up!",
+      en: "Kan, kan, kan, kan! The alarm started ringing again — and both arrows are flashing!",
       note: "When both left and right arrows glow at once, trains are coming from both directions!",
       gate: "down",
       arrow: "both",
       sound: "bellBurst",
+      jpBeats: [
+        { t: "かん、かん、かん、かん！", rate: 1.18, pitch: 1.38, pause: 150 },
+        { t: "また けいほうが なりだしました！", rate: 1.02, pitch: 1.22, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Kahn, kahn, kahn, kahn!", rate: 1.18, pitch: 1.38, pause: 150 },
+        { t: "The alarm started ringing again — and both arrows are flashing!", rate: 1.04, pitch: 1.22, pause: 0 },
+      ],
     },
     {
       label: "Pages 12–13",
       img: "images/spread-06-p12-13.jpg",
       jp: "たったーん、たったーん、みどりの かくえきていしゃ。ととん、ととん、ととん、おれんじの つうきんかいそく。すれちがいます、ぼしゅっ！",
       romaji: "Tattaan, tattaan, midori no kakueki teisha. Toton, toton, toton, orenji no tsuukin kaisoku. Surechigaimasu—boshu!",
-      en: "Clack-clack, clack-clack—the green local train! Rum-tum, rum-tum—the orange commuter rapid! They zoom past each other—WHOOSH!",
+      en: "Ta-ttaan, ta-ttaan — the green local train! To-ton, to-ton, to-ton — the orange commuter rapid! Passing right by each other — bo-shuu!",
       note: "Hear the wind swoosh as two trains cross paths right in front of Papa and Little Bear!",
       gate: "down",
       arrow: "both",
       sound: "twoTrainsPass",
+      jpBeats: [
+        { t: "たったーん、たったーん。", rate: 0.88, pitch: 1.06, pause: 110 },
+        { t: "みどりの かくえきていしゃ。", rate: 0.94, pitch: 1.14, pause: 160 },
+        { t: "ととん、ととん、ととん！", rate: 1.22, pitch: 1.24, pause: 110 },
+        { t: "おれんじの つうきんかいそく！", rate: 1.06, pitch: 1.26, pause: 160 },
+        { t: "すれちがいます…", rate: 0.94, pitch: 1.12, pause: 120 },
+        { t: "ぼしゅっ！", rate: 1.25, pitch: 1.38, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Tah-taaahn, tah-taaahn.", rate: 0.86, pitch: 1.04, pause: 110 },
+        { t: "The green local train!", rate: 0.96, pitch: 1.14, pause: 160 },
+        { t: "Toh-tohn, toh-tohn, toh-tohn!", rate: 1.22, pitch: 1.24, pause: 110 },
+        { t: "The orange commuter rapid!", rate: 1.08, pitch: 1.26, pause: 160 },
+        { t: "Passing right by each other —", rate: 0.96, pitch: 1.12, pause: 110 },
+        { t: "boh-shooo!", rate: 1.24, pitch: 1.38, pause: 0 },
+      ],
     },
     {
       label: "Pages 14–15",
       img: "images/spread-07-p14-15.jpg",
       jp: "うぃーいーん、しゃだんきが あがりました。どうぶつや くるまが ふみきりを わたります。",
       romaji: "Wiiiin, shadanki ga agarimashita. Doubutsu ya kuruma ga fumikiri wo watarimasu.",
-      en: "Whirrrrr—the crossing gates are up! Animals, bikes, cars, and the pink rainbow bus cross the tracks!",
+      en: "Wiii-iiin — the crossing gates are up! Animals and cars cross the fumikiri!",
       note: "Spot the elephant on a scooter, the panda on a bike, and the rainbow kindergarten bus!",
       gate: "up",
       arrow: "none",
       sound: "vehiclesCross",
+      jpBeats: [
+        { t: "うぃーいーん！", rate: 0.72, pitch: 1.18, pause: 140 },
+        { t: "しゃだんきが あがりました。", rate: 0.96, pitch: 1.16, pause: 160 },
+        { t: "どうぶつや くるまが ふみきりを わたります。", rate: 1.0, pitch: 1.22, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Weeee-eeeen!", rate: 0.72, pitch: 1.2, pause: 140 },
+        { t: "The crossing gates are up!", rate: 1.02, pitch: 1.2, pause: 160 },
+        { t: "Animals and cars cross the foo-mee-kee-ree!", rate: 1.02, pitch: 1.22, pause: 0 },
+      ],
     },
     {
       label: "Pages 16–17",
       img: "images/spread-08-p16-17.jpg",
       jp: "きゅうかい かんかん、きゅうかんちょう。どんな でんしゃが くるのかな？",
       romaji: "Kyuukai kankan, kyuukanchou. Donna densha ga kuru no kana?",
-      en: "Nine clangs of the bell—clang, clang, says the myna bird! What kind of train is coming next?",
-      note: "A clever Japanese wordplay: kyuukai (nine times) and kyuukanchou (myna bird perched on the signal)!",
+      en: "Nine times kan-kan, says the myna bird! What kind of train is coming next?",
+      note: "A playful Japanese wordplay: kyuukai (nine times) and kyuukanchou (myna bird perched on the signal)!",
       gate: "down",
       arrow: "left",
       sound: "nineBells",
+      jpBeats: [
+        { t: "きゅうかい かんかん、きゅうかんちょう！", rate: 1.02, pitch: 1.28, pause: 200 },
+        { t: "どんな でんしゃが くるのかな？", rate: 0.92, pitch: 1.22, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Nine times kahn-kahn, says the myna bird!", rate: 1.02, pitch: 1.26, pause: 200 },
+        { t: "What kind of train is coming next?", rate: 0.94, pitch: 1.24, pause: 0 },
+      ],
     },
     {
       label: "Pages 18–19",
       img: "images/spread-09-p18-19.jpg",
       jp: "たったん たたーん、たったん たたーん。ゆっくり、ゆっくり、とっきゅうれっしゃが ふみきり つうか。",
       romaji: "Tattan tataan, tattan tataan. Yukkuri, yukkuri, tokkyuu ressha ga fumikiri tsuuka.",
-      en: "Clack-clack, claaaack! Slowly and smoothly, the white-and-red limited express train glides through the crossing!",
+      en: "Ta-ttan ta-taan, ta-ttan ta-taan. Slowly, slowly, the limited express train glides past the crossing.",
       note: "Can you spot the bear, crocodile, and lion looking out the cozy passenger windows?",
       gate: "down",
       arrow: "left",
       sound: "limitedExpress",
+      jpBeats: [
+        { t: "たったん たたーん、たったん たたーん。", rate: 0.84, pitch: 0.96, pause: 180 },
+        { t: "ゆっくり、ゆっくり、", rate: 0.72, pitch: 0.94, pause: 140 },
+        { t: "とっきゅうれっしゃが ふみきり つうか！", rate: 0.94, pitch: 1.16, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Tah-tahn tah-taaahn, tah-tahn tah-taaahn.", rate: 0.84, pitch: 0.96, pause: 180 },
+        { t: "Slowly, slowly,", rate: 0.72, pitch: 0.94, pause: 140 },
+        { t: "the limited express train glides past the crossing!", rate: 0.96, pitch: 1.16, pause: 0 },
+      ],
     },
     {
       label: "Pages 20–21",
       img: "images/spread-10-p20-21.jpg",
       jp: "こんどは しんかんせん！ことん ことんこ、とんこ とんこ。でんしゃ いっぱい みたね。そろそろ おうちに かえろうか。",
       romaji: "Kondo wa Shinkansen! Koton kotonko, tonko tonko. Densha ippai mita ne. Sorosoro ouchi ni kaerou ka.",
-      en: "Now it's the Shinkansen bullet train! Clickety-clack, clickety-clack! We saw so many trains—shall we head home soon?",
+      en: "Now it's the Shinkansen! Ko-ton ko-ton-ko, ton-ko ton-ko! We saw so many trains — shall we head home soon?",
       note: "Look up high too: the green Hayabusa and red Komachi bullet trains are coupled together on the viaduct!",
       gate: "down",
       arrow: "right",
       sound: "shinkansen",
+      jpBeats: [
+        { t: "こんどは しんかんせん！", rate: 1.06, pitch: 1.34, pause: 150 },
+        { t: "ことん ことんこ、とんこ とんこ！", rate: 1.24, pitch: 1.24, pause: 220 },
+        { t: "でんしゃ いっぱい みたね。", rate: 0.92, pitch: 1.14, pause: 160 },
+        { t: "そろそろ おうちに かえろうか。", rate: 0.86, pitch: 1.08, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Now it's the Shinkansen!", rate: 1.06, pitch: 1.34, pause: 150 },
+        { t: "Koh-tohn koh-tohn-koh, tohn-koh tohn-koh!", rate: 1.24, pitch: 1.24, pause: 220 },
+        { t: "We saw so many trains today!", rate: 0.96, pitch: 1.14, pause: 160 },
+        { t: "Shall we head home soon?", rate: 0.88, pitch: 1.1, pause: 0 },
+      ],
     },
     {
       label: "Pages 22–23",
       img: "images/spread-11-p22-23.jpg",
       jp: "ばす、しょうぼうしゃ、おーとばい、きっちんかー、ようちえんばす、たくしーも、ふみきりを わたります。",
       romaji: "Basu, shoubousha, ootobai, kicchinkaa, youchien basu, takushii mo, fumikiri wo watarimasu.",
-      en: "City bus, fire engine, motorbike, food truck, kindergarten bus, and taxi too—everyone crosses the railroad crossing!",
+      en: "Bus, fire engine, motorbike, food truck, kindergarten bus, and taxi too — everyone crosses the fumikiri!",
       note: "A joyful parade of every favorite vehicle rolling safely across the open tracks.",
       gate: "up",
       arrow: "none",
       sound: "vehiclesCross",
+      jpBeats: [
+        { t: "ばす！しょうぼうしゃ！おーとばい！", rate: 1.06, pitch: 1.24, pause: 140 },
+        { t: "きっちんかー！ようちえんばす！", rate: 1.06, pitch: 1.28, pause: 140 },
+        { t: "たくしーも、ふみきりを わたります！", rate: 0.98, pitch: 1.18, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Bus! Fire engine! Motorbike!", rate: 1.08, pitch: 1.24, pause: 140 },
+        { t: "Food truck! Kindergarten bus!", rate: 1.08, pitch: 1.28, pause: 140 },
+        { t: "And taxi too — everyone crosses the foo-mee-kee-ree!", rate: 1.0, pitch: 1.2, pause: 0 },
+      ],
     },
     {
       label: "Pages 24–25",
       img: "images/spread-12-p24-25.jpg",
       jp: "かん、かん、かん、かん！しゃだんきが おりると、でんしゃが ふみきりを つうかします。しんかんせん、かもつれっしゃ、えきに ていしゃちゅうの でんしゃ、きいろい ほせんしゃりょうも みえます。",
       romaji: "Kan, kan, kan, kan! Shadanki ga oriru to, densha ga fumikiri wo tsuuka shimasu. Shinkansen, kamotsu ressha, eki ni teishachuu no densha, kiiroi hosen sharyou mo miemasu.",
-      en: "Clang, clang, clang, clang! When the gates lower, trains rush through—the Shinkansen, a freight train, a local train at the station, and even the yellow track-inspection train!",
+      en: "Kan, kan, kan, kan! When the gates come down, the trains roll through — Shinkansen, freight train, a train stopped at the station, and even the yellow track-inspection train!",
       note: "Panoramic bridge view looking down over all six tracks at once!",
       gate: "down",
       arrow: "both",
       sound: "trainYard",
+      jpBeats: [
+        { t: "かん、かん、かん、かん！", rate: 1.16, pitch: 1.34, pause: 140 },
+        { t: "しゃだんきが おりると、でんしゃが ふみきりを つうかします。", rate: 0.98, pitch: 1.12, pause: 180 },
+        { t: "しんかんせん！かもつれっしゃ！", rate: 1.06, pitch: 1.26, pause: 140 },
+        { t: "えきに ていしゃちゅうの でんしゃ、きいろい ほせんしゃりょうも みえます！", rate: 0.98, pitch: 1.2, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Kahn, kahn, kahn, kahn!", rate: 1.16, pitch: 1.34, pause: 140 },
+        { t: "When the gates come down, the trains roll through!", rate: 1.0, pitch: 1.14, pause: 170 },
+        { t: "Shinkansen! Freight train! A train stopped at the station!", rate: 1.06, pitch: 1.26, pause: 140 },
+        { t: "And even the yellow track-inspection train!", rate: 1.02, pitch: 1.28, pause: 0 },
+      ],
     },
     {
       label: "Page 26",
       img: "images/spread-13-p26-sunset.jpg",
       jp: "ふみきりさん、ばいばーい。また あした！",
       romaji: "Fumikiri-san, baibaai! Mata ashita!",
-      en: "Bye-bye, Mr. Railroad Crossing! See you tomorrow!",
+      en: "Fumikiri-san, bye-bye! See you tomorrow!",
       note: "Golden evening sky, crows flying home, and one last glowing commuter train rolling into dusk.",
       gate: "down",
       arrow: "right",
       sound: "sunsetTrain",
+      jpBeats: [
+        { t: "ふみきりさん、ばいばーい。", rate: 0.82, pitch: 1.14, pause: 220 },
+        { t: "また あした！", rate: 0.88, pitch: 1.24, pause: 0 },
+      ],
+      enBeats: [
+        { t: "Foo-mee-kee-ree sahn, bye-bye!", rate: 0.84, pitch: 1.14, pause: 220 },
+        { t: "See you tomorrow!", rate: 0.9, pitch: 1.26, pause: 0 },
+      ],
     },
   ];
 
@@ -813,11 +964,24 @@
       if (!this.voices.length) this.loadVoices();
       const target = langPrefix.toLowerCase();
       const norm = (v) => (v.lang || "").replace("_", "-").toLowerCase();
+      const matches = this.voices.filter((v) => norm(v).startsWith(target));
+      if (!matches.length) return null;
+
+      // Prefer warm, natural, expressive voices over robotic defaults
+      const preferredNames =
+        target === "ja"
+          ? ["nanami", "kyoko", "o-ren", "haruka", "google 日本語", "natural", "enhanced", "premium"]
+          : ["aria", "jenny", "samantha", "karen", "google us english", "natural", "enhanced", "premium"];
+
+      for (const hint of preferredNames) {
+        const hit = matches.find((v) => (v.name || "").toLowerCase().includes(hint));
+        if (hit) return hit;
+      }
+
       return (
-        this.voices.find((v) => norm(v) === (target === "ja" ? "ja-jp" : "en-us") && v.localService) ||
-        this.voices.find((v) => norm(v).startsWith(target) && v.localService) ||
-        this.voices.find((v) => norm(v).startsWith(target)) ||
-        null
+        matches.find((v) => norm(v) === (target === "ja" ? "ja-jp" : "en-us") && v.localService) ||
+        matches.find((v) => v.localService) ||
+        matches[0]
       );
     }
 
@@ -867,8 +1031,8 @@
 
           utter.lang = voice ? voice.lang.replace("_", "-") : item.lang;
           if (voice) utter.voice = voice;
-          utter.rate = prefix === "ja" ? 0.92 : 0.96;
-          utter.pitch = 1.02;
+          utter.rate = item.rate ?? (prefix === "ja" ? 0.96 : 1.0);
+          utter.pitch = item.pitch ?? 1.14;
           utter.volume = 1.0;
 
           // Keep strong reference so mobile Chrome/Safari never GC the utterance mid-read
@@ -880,8 +1044,12 @@
             finished = true;
             if (item.onEnd) item.onEnd();
             if (myToken !== this.token) return;
-            // Small breath pause between Japanese and English
-            setTimeout(playNext, idx < items.length ? 260 : 0);
+            const gapMs = item.pause !== undefined ? item.pause : (idx < items.length ? 220 : 0);
+            if (gapMs > 0) {
+              this.cancelTimer = setTimeout(playNext, gapMs);
+            } else {
+              playNext();
+            }
           };
 
           utter.onstart = () => {
@@ -904,7 +1072,6 @@
           try {
             if (synth.paused) synth.resume();
             synth.speak(utter);
-            // Android Chrome sometimes queues in paused state on first utterance
             if (synth.paused) synth.resume();
           } catch (_) {
             finish();
@@ -914,8 +1081,6 @@
         playNext();
       };
 
-      // Avoid Android Chrome's cancel()->speak() race when interrupting active speech,
-      // while staying synchronous inside the user tap gesture when starting fresh!
       if (wasActive) {
         this.cancelTimer = setTimeout(startQueue, 120);
       } else {
@@ -1028,26 +1193,41 @@
 
   function readSpread(index, mode = "both", onDone) {
     const s = SPREADS[index];
-    // Pause any running train sound effects so Android/iOS doesn't duck or mute speech audio!
     engine.stopAll();
     bellBtn?.classList.remove("is-active");
     clearHighlights();
 
     const queue = [];
+
     if (mode === "jp" || mode === "both") {
-      queue.push({
-        text: s.jp,
-        lang: "ja-JP",
-        onStart: () => { if (index === currentIndex) activeJp?.classList.add("is-speaking"); },
-        onEnd: () => { activeJp?.classList.remove("is-speaking"); },
+      const beats = s.jpBeats && s.jpBeats.length ? s.jpBeats : [{ t: s.jp, rate: 0.96, pitch: 1.14, pause: 0 }];
+      beats.forEach((b, bi) => {
+        const isLast = bi === beats.length - 1;
+        queue.push({
+          text: b.t,
+          lang: "ja-JP",
+          rate: b.rate,
+          pitch: b.pitch,
+          pause: isLast ? (mode === "both" ? 320 : 0) : b.pause,
+          onStart: () => { if (index === currentIndex) activeJp?.classList.add("is-speaking"); },
+          onEnd: isLast ? () => { activeJp?.classList.remove("is-speaking"); } : null,
+        });
       });
     }
+
     if (mode === "en" || mode === "both") {
-      queue.push({
-        text: s.en,
-        lang: "en-US",
-        onStart: () => { if (index === currentIndex) activeEn?.classList.add("is-speaking"); },
-        onEnd: () => { activeEn?.classList.remove("is-speaking"); },
+      const beats = s.enBeats && s.enBeats.length ? s.enBeats : [{ t: s.en, rate: 1.0, pitch: 1.14, pause: 0 }];
+      beats.forEach((b, bi) => {
+        const isLast = bi === beats.length - 1;
+        queue.push({
+          text: b.t,
+          lang: "en-US",
+          rate: b.rate,
+          pitch: b.pitch,
+          pause: isLast ? 0 : b.pause,
+          onStart: () => { if (index === currentIndex) activeEn?.classList.add("is-speaking"); },
+          onEnd: isLast ? () => { activeEn?.classList.remove("is-speaking"); } : null,
+        });
       });
     }
 
