@@ -1,13 +1,19 @@
 # Storybook Library
 
-A unified collection of four interactive illustrated storybook websites, hosted cleanly as a static site on **GitHub Pages** with zero server or cloud dependencies.
+A unified family collection of interactive illustrated storybook websites, hosted cleanly as a static site on **GitHub Pages** with zero server or cloud dependencies.
 
 ## Included Storybooks
 
-1. **[The Three Billy Goats Gruff](./billy-goats-gruff/)** — Five original Scandinavian watercolor plates with four narrative chapters, Parchment / Fireside Evening themes, text sizing, and full-screen lightbox.
+1. **[The Three Billy Goats Gruff](./billy-goats-gruff/)** — Five reference-locked Scandinavian watercolor plates (consistent rail-less arched wooden plank bridge) with four chapters, Parchment / Fireside Evening themes, text sizing, and full-screen lightbox.
 2. **[Guri, Gura & Neighbor Totoro](./guri-gura-totoro/)** — Five warm woodland watercolor scenes with Sunlit Woods / Firefly Dusk modes and a touch-swipe plate viewer.
-3. **[ふみきり かんかん かーん (Fumikiri Kankan Kaan)](./fumikiri-kankan/)** — All 13 picture-book spreads with Japanese & English Web Speech read-aloud narration, toggleable Romaji, a live animated crossing signal, and a synthesized Japanese train soundboard.
-4. **[The Three Little Pigs](./three-little-pigs/)** — Five classic English fairytale watercolor plates (leaving Momma Pig's cottage, building straw/stick/brick houses, the wolf blowing down straw & sticks, failing at the brick house, and climbing down the chimney) in the same heirloom Parchment / Fireside Evening style as *The Three Billy Goats Gruff*.
+3. **[ふみきり かんかん かーん (Fumikiri Kankan Kaan)](./fumikiri-kankan/)** — All 14 ordered picture-book spreads (Cover through Page 26) with animated Japanese & English Web Speech read-aloud narration, toggleable Romaji, a live animated crossing signal, and a synthesized Japanese train soundboard.
+4. **[The Three Little Pigs](./three-little-pigs/)** — Six classic Beatrix Potter–inspired English fairytale watercolor plates (leaving Momma Pig's cottage, building straw/stick/brick houses, separate plates for the straw house and stick house, the unshakeable brick house, and the steaming chimney finale).
+5. **[The Snowy Woodland Express](./snowy-woodland-express/)** — Five reference-locked winter watercolor plates aboard a lantern-lit crimson-and-brass steam train with Starlight Night reading mode.
+6. **[Kiki & The Seaside Bakery](./kiki-seaside-bakery/)** — Five sunlit coastal watercolor plates following a young apprentice witch and her black cat delivering warm bread across a seaside harbor.
+7. **[The Gingerbread Man](./gingerbread-man/)** — Five reference-locked countryside watercolor plates with a cozy bedtime-friendly river escape ending.
+8. **[Jack and the Beanstalk](./jack-and-the-beanstalk/)** — Five reference-locked golden-age English fairytale watercolor plates from five speckled magic beans to the cloud castle and singing harp.
+9. **[Goodnight, Little Fire Engine](./goodnight-little-fire-engine/)** — Five reference-locked twilight watercolor plates following a friendly red village fire engine through a gentle kitten rescue and cozy firehouse goodnight.
+10. **[A Cozy Christmas Eve Story](./christmas-eve-story/)** *(text edition ready; watercolor plates queued for next image quota window)*
 
 ## Live Site
 
@@ -18,3 +24,8 @@ Hosted via GitHub Pages from the `main` branch (`/ (root)`):
 - **Guri, Gura & Neighbor Totoro:** `https://swardle.github.io/storybook-library/guri-gura-totoro/`
 - **Fumikiri Kankan Kaan:** `https://swardle.github.io/storybook-library/fumikiri-kankan/`
 - **The Three Little Pigs:** `https://swardle.github.io/storybook-library/three-little-pigs/`
+- **The Snowy Woodland Express:** `https://swardle.github.io/storybook-library/snowy-woodland-express/`
+- **Kiki & The Seaside Bakery:** `https://swardle.github.io/storybook-library/kiki-seaside-bakery/`
+- **The Gingerbread Man:** `https://swardle.github.io/storybook-library/gingerbread-man/`
+- **Jack and the Beanstalk:** `https://swardle.github.io/storybook-library/jack-and-the-beanstalk/`
+- **Goodnight, Little Fire Engine:** `https://swardle.github.io/storybook-library/goodnight-little-fire-engine/`
