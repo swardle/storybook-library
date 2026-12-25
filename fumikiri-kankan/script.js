@@ -758,55 +758,139 @@
   }
 
   /* ========================================================================
-     3. Bilingual SpeechSynthesis Narrator (Japanese + English)
+     3. Mobile-Resilient Bilingual SpeechSynthesis Narrator (JP + EN)
      ======================================================================== */
   class BilingualReader {
     constructor() {
       this.voices = [];
+      this.token = 0;
+      this.activeUtterances = [];
+      this.cancelTimer = null;
+      this.onStatus = null;
       this.loadVoices();
       if ("speechSynthesis" in window) {
-        window.speechSynthesis.addEventListener?.("voiceschanged", () => this.loadVoices());
+        window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
       }
     }
 
     loadVoices() {
       if (!("speechSynthesis" in window)) return;
-      this.voices = window.speechSynthesis.getVoices() || [];
+      const list = window.speechSynthesis.getVoices();
+      if (list && list.length) this.voices = list;
     }
 
     pickVoice(langPrefix) {
       if (!this.voices.length) this.loadVoices();
-      const lower = langPrefix.toLowerCase();
+      const target = langPrefix.toLowerCase();
+      const norm = (v) => (v.lang || "").replace("_", "-").toLowerCase();
       return (
-        this.voices.find((v) => v.lang.toLowerCase().startsWith(lower) && v.localService) ||
-        this.voices.find((v) => v.lang.toLowerCase().startsWith(lower)) ||
+        this.voices.find((v) => norm(v) === (target === "ja" ? "ja-jp" : "en-us") && v.localService) ||
+        this.voices.find((v) => norm(v).startsWith(target) && v.localService) ||
+        this.voices.find((v) => norm(v).startsWith(target)) ||
         null
       );
     }
 
     stop() {
+      this.token += 1;
+      if (this.cancelTimer) {
+        clearTimeout(this.cancelTimer);
+        this.cancelTimer = null;
+      }
+      this.activeUtterances = [];
       if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+        const synth = window.speechSynthesis;
+        if (synth.speaking || synth.pending || synth.paused) {
+          try { synth.cancel(); } catch (_) {}
+        }
       }
     }
 
-    speak(text, lang, { onStart, onEnd } = {}) {
+    speakQueue(items, onAllDone) {
       if (!("speechSynthesis" in window)) {
-        if (onEnd) onEnd();
+        if (this.onStatus) this.onStatus("Speech not supported in this browser — try Chrome or Safari");
+        if (onAllDone) onAllDone();
         return;
       }
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang;
-      const voice = this.pickVoice(lang.slice(0, 2));
-      if (voice) utter.voice = voice;
-      utter.rate = lang.startsWith("ja") ? 0.92 : 0.95;
-      utter.pitch = 1.04;
-      if (onStart) utter.onstart = onStart;
-      if (onEnd) {
-        utter.onend = onEnd;
-        utter.onerror = onEnd;
+
+      const synth = window.speechSynthesis;
+      const wasActive = synth.speaking || synth.pending || synth.paused;
+      this.stop();
+      const myToken = this.token;
+
+      const startQueue = () => {
+        if (myToken !== this.token) return;
+        let idx = 0;
+
+        const playNext = () => {
+          if (myToken !== this.token) return;
+          if (idx >= items.length) {
+            this.activeUtterances = [];
+            if (onAllDone) onAllDone();
+            return;
+          }
+
+          const item = items[idx++];
+          const utter = new SpeechSynthesisUtterance(item.text);
+          const prefix = item.lang.slice(0, 2);
+          const voice = this.pickVoice(prefix);
+
+          utter.lang = voice ? voice.lang.replace("_", "-") : item.lang;
+          if (voice) utter.voice = voice;
+          utter.rate = prefix === "ja" ? 0.92 : 0.96;
+          utter.pitch = 1.02;
+          utter.volume = 1.0;
+
+          // Keep strong reference so mobile Chrome/Safari never GC the utterance mid-read
+          this.activeUtterances.push(utter);
+
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            if (item.onEnd) item.onEnd();
+            if (myToken !== this.token) return;
+            // Small breath pause between Japanese and English
+            setTimeout(playNext, idx < items.length ? 260 : 0);
+          };
+
+          utter.onstart = () => {
+            if (myToken !== this.token) return;
+            if (this.onStatus) {
+              this.onStatus(prefix === "ja" ? "🗣️ 日本語をよんでいます..." : "🗣️ Reading in English...");
+            }
+            if (item.onStart) item.onStart();
+          };
+          utter.onend = finish;
+          utter.onerror = (ev) => {
+            if (ev && ev.error && ev.error !== "interrupted" && ev.error !== "canceled") {
+              if (this.onStatus) {
+                this.onStatus("Voice blocked — open in Chrome or Safari if silent");
+              }
+            }
+            finish();
+          };
+
+          try {
+            if (synth.paused) synth.resume();
+            synth.speak(utter);
+            // Android Chrome sometimes queues in paused state on first utterance
+            if (synth.paused) synth.resume();
+          } catch (_) {
+            finish();
+          }
+        };
+
+        playNext();
+      };
+
+      // Avoid Android Chrome's cancel()->speak() race when interrupting active speech,
+      // while staying synchronous inside the user tap gesture when starting fresh!
+      if (wasActive) {
+        this.cancelTimer = setTimeout(startQueue, 120);
+      } else {
+        startQueue();
       }
-      window.speechSynthesis.speak(utter);
     }
   }
 
@@ -851,6 +935,9 @@
   let scrollMode = false;
 
   engine.onStatus = (msg) => {
+    if (audioStatus) audioStatus.textContent = msg;
+  };
+  reader.onStatus = (msg) => {
     if (audioStatus) audioStatus.textContent = msg;
   };
 
@@ -911,51 +998,51 @@
 
   function readSpread(index, mode = "both", onDone) {
     const s = SPREADS[index];
-    reader.stop();
+    // Pause any running train sound effects so Android/iOS doesn't duck or mute speech audio!
+    engine.stopAll();
+    bellBtn?.classList.remove("is-active");
     clearHighlights();
 
-    if (mode === "jp") {
-      reader.speak(s.jp, "ja-JP", {
+    const queue = [];
+    if (mode === "jp" || mode === "both") {
+      queue.push({
+        text: s.jp,
+        lang: "ja-JP",
         onStart: () => { if (index === currentIndex) activeJp?.classList.add("is-speaking"); },
-        onEnd: () => { clearHighlights(); if (onDone) onDone(); },
-      });
-    } else if (mode === "en") {
-      reader.speak(s.en, "en-US", {
-        onStart: () => { if (index === currentIndex) activeEn?.classList.add("is-speaking"); },
-        onEnd: () => { clearHighlights(); if (onDone) onDone(); },
-      });
-    } else {
-      // Read Japanese first, then English!
-      reader.speak(s.jp, "ja-JP", {
-        onStart: () => { if (index === currentIndex) activeJp?.classList.add("is-speaking"); },
-        onEnd: () => {
-          activeJp?.classList.remove("is-speaking");
-          reader.speak(s.en, "en-US", {
-            onStart: () => { if (index === currentIndex) activeEn?.classList.add("is-speaking"); },
-            onEnd: () => {
-              clearHighlights();
-              if (onDone) onDone();
-            },
-          });
-        },
+        onEnd: () => { activeJp?.classList.remove("is-speaking"); },
       });
     }
+    if (mode === "en" || mode === "both") {
+      queue.push({
+        text: s.en,
+        lang: "en-US",
+        onStart: () => { if (index === currentIndex) activeEn?.classList.add("is-speaking"); },
+        onEnd: () => { activeEn?.classList.remove("is-speaking"); },
+      });
+    }
+
+    reader.speakQueue(queue, () => {
+      clearHighlights();
+      if (onDone) onDone();
+    });
   }
 
   function runAutoStep() {
     if (!autoStoryOn) return;
     const s = SPREADS[currentIndex];
-    engine.playNamed(s.sound);
+    // Read Japanese + English cleanly first, then play the page's train sound before turning the page!
     readSpread(currentIndex, "both", () => {
       if (!autoStoryOn) return;
+      engine.playNamed(s.sound);
       if (currentIndex < SPREADS.length - 1) {
         autoTimer = setTimeout(() => {
           if (!autoStoryOn) return;
+          engine.stopAll();
           renderPage(currentIndex + 1);
           runAutoStep();
-        }, 1200);
+        }, 3200);
       } else {
-        stopAutoStory();
+        autoTimer = setTimeout(() => stopAutoStory(), 3200);
       }
     });
   }
@@ -1025,6 +1112,7 @@
       const sndBtn = e.target.closest("[data-scroll-snd]");
       if (sndBtn) {
         const idx = Number(sndBtn.dataset.scrollSnd);
+        reader.stop();
         updateSignalVisual(SPREADS[idx]);
         engine.playNamed(SPREADS[idx].sound);
       }
@@ -1043,6 +1131,8 @@
         bellBtn?.classList.remove("is-active");
         return;
       }
+      reader.stop();
+      clearHighlights();
       if (action === "bellToggle") {
         const on = engine.playNamed("bellToggle");
         bellBtn?.classList.toggle("is-active", Boolean(on));
@@ -1069,7 +1159,6 @@
 
   btnReadBoth?.addEventListener("click", () => {
     stopAutoStory();
-    engine.playNamed(SPREADS[currentIndex].sound);
     readSpread(currentIndex, "both");
   });
 
@@ -1084,6 +1173,8 @@
   });
 
   btnPageSound?.addEventListener("click", () => {
+    reader.stop();
+    clearHighlights();
     engine.playNamed(SPREADS[currentIndex].sound);
   });
 

@@ -1,116 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="parchment" data-font-size="md">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>The Three Little Pigs — Interactive Animated Storybook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Three Little Pigs — An Illustrated English Folk Tale</title>
   <meta
     name="description"
-    content="An interactive illustrated storybook of The Three Little Pigs with eight animated scenes, read-aloud narration, and huff-and-puff sound effects."
+    content="Read the classic English folk tale of The Three Little Pigs in an illustrated five-plate watercolor storybook."
   />
-  <meta property="og:title" content="The Three Little Pigs — Interactive Storybook" />
+  <meta property="og:title" content="The Three Little Pigs — An Illustrated Folk Tale" />
   <meta
     property="og:description"
-    content="Follow the Three Little Pigs from Momma Pig's cottage through straw, sticks, bricks, and the chimney climax with interactive animations and sounds."
+    content="Five original watercolor storybook illustrations telling The Three Little Pigs from Momma Pig's cottage to the brick chimney climax."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/pigs-1-leaving-momma.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="progress-rail" aria-hidden="true">
+  <div class="progress-track" aria-hidden="true">
     <div id="reading-progress" class="progress-fill"></div>
   </div>
 
   <header class="site-header" id="top">
     <div class="header-inner">
-      <a href="#top" class="brand-link">
-        <span class="brand-emblem" aria-hidden="true">&#128055;</span>
-        <span class="brand-copy">
-          <span class="brand-title">The Three Little Pigs</span>
-          <span class="brand-sub">Interactive Animated Storybook</span>
-        </span>
+      <a href="../" class="library-back-link" title="Back to Storybook Library">&#8592; Library</a>
+      <a href="#top" class="brand-mark" aria-label="The Three Little Pigs home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 11L12 4l9 7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M10 20v-6h4v6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 5V3h2v4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-title">Three Little Pigs</span>
       </a>
 
-      <nav class="chapter-strip" id="chapter-strip" aria-label="Story chapters"></nav>
+      <nav class="plate-nav" aria-label="Story plates">
+        <a href="#plate-1" class="plate-link is-active" data-plate="plate-1" title="Plate I: Leaving Momma's Cottage">I</a>
+        <a href="#plate-2" class="plate-link" data-plate="plate-2" title="Plate II: Building Three Houses">II</a>
+        <a href="#plate-3" class="plate-link" data-plate="plate-3" title="Plate III: Straw and Sticks Blown Away">III</a>
+        <a href="#plate-4" class="plate-link" data-plate="plate-4" title="Plate IV: The Unshakeable Brick House">IV</a>
+        <a href="#plate-5" class="plate-link" data-plate="plate-5" title="Plate V: Down the Chimney">V</a>
+      </nav>
 
-      <div class="header-tools" style="display:flex;align-items:center;gap:0.45rem;">
-        <a href="../" class="library-back-link" style="color:var(--ink-main);border-color:var(--border-strong);background:var(--bg-card);" title="Back to Storybook Library">&#8592; Library</a>
-        <button type="button" id="btn-view-toggle" class="pill-btn" title="Switch between Book View and Scroll All View">
-          <span id="view-label">All Scenes</span>
+      <div class="reading-controls" role="group" aria-label="Reading preferences">
+        <button type="button" id="btn-font-decrease" class="control-btn" aria-label="Decrease text size" title="Smaller text">A&minus;</button>
+        <button type="button" id="btn-font-increase" class="control-btn" aria-label="Increase text size" title="Larger text">A+</button>
+        <button type="button" id="btn-theme-toggle" class="control-btn control-btn--theme" aria-label="Switch to fireside evening reading mode" title="Toggle reading theme">
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">&#9790;</span>
+          <span class="theme-label" id="theme-label">Evening</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="stage-wrap">
-    <!-- Single-Page Interactive Book Mode (Default, Phone-Friendly) -->
-    <section id="book-mode" class="book-mode" aria-label="Interactive Three Little Pigs storybook">
-      <div class="meta-bar">
-        <span id="scene-badge" class="scene-badge">Scene 1 of 8</span>
-        <h1 id="scene-heading" class="scene-heading">Leaving Momma Pig&rsquo;s Cottage</h1>
+  <main class="storybook" id="story-main">
+    <section class="title-block reveal">
+      <p class="story-origin">A Classic English Folk Tale</p>
+      <h1 class="story-title">The Three Little Pigs</h1>
+      <p class="story-subtitle">
+        Retold in five watercolor plates &amp; four chapters from Momma&rsquo;s cottage to the brick chimney
+      </p>
+      <div class="ornament-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M2 8h10M24 8h10" stroke-linecap="round" />
+          <path d="M18 2l5 6-5 6-5-6 5-6z" />
+          <circle cx="18" cy="8" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+        <span></span>
       </div>
-
-      <article class="story-card" id="active-card">
-        <!-- Animated Interactive SVG Stage -->
-        <div class="illustration-frame" id="swipe-stage">
-          <div id="scene-art" class="scene-art" aria-live="polite"></div>
-          <span class="tap-hint" id="tap-hint">Tap the action button below to animate!</span>
-        </div>
-
-        <!-- Action + Narration Controls -->
-        <div class="control-row" role="group" aria-label="Scene actions and read aloud">
-          <button type="button" id="btn-action" class="btn btn--action">
-            <span id="action-label">&#128075; Wave Goodbye!</span>
-          </button>
-          <button type="button" id="btn-reset-scene" class="btn btn--ghost" hidden>
-            &#8634; Replay
-          </button>
-          <button type="button" id="btn-read" class="btn btn--read">
-            &#128266; Read Aloud
-          </button>
-          <button type="button" id="btn-auto" class="btn btn--auto" aria-pressed="false">
-            &#9654; Auto Story
-          </button>
-        </div>
-
-        <!-- Storybook Prose -->
-        <div class="prose-box">
-          <p id="scene-text" class="story-prose"></p>
-          <p id="scene-quote" class="story-quote" hidden></p>
-        </div>
-      </article>
-
-      <!-- Big Thumb-Friendly Page Turn Buttons -->
-      <nav class="turn-nav" aria-label="Page navigation">
-        <button type="button" id="btn-prev" class="turn-btn" disabled>&#8592; Previous</button>
-        <button type="button" id="btn-next" class="turn-btn turn-btn--next">Next Scene &#8594;</button>
-      </nav>
     </section>
 
-    <!-- All-Scenes Scroll Mode -->
-    <section id="scroll-mode" class="scroll-mode" hidden aria-label="All eight scenes of The Three Little Pigs">
-      <div class="scroll-intro">
-        <p class="scroll-kicker">Classic English Folk Tale &bull; Eight Interactive Scenes</p>
-        <h2 class="scroll-title">The Three Little Pigs</h2>
+    <article class="story-flow" aria-label="The Three Little Pigs illustrated story">
+      <!-- PICTURE 1 -->
+      <figure class="story-plate reveal" id="plate-1" data-index="0">
+        <div class="plate-mat">
+          <button type="button" class="plate-trigger" data-lightbox-index="0" aria-label="Enlarge Plate I: Leaving Momma Pig's cottage">
+            <img
+              src="images/pigs-1-leaving-momma.jpg"
+              alt="Momma Pig waving a white handkerchief from her rose-covered cottage porch as the three little pigs march down a sunny country lane with polka-dot bundles"
+              width="1344"
+              height="756"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="plate-zoom-hint" aria-hidden="true">View full plate</span>
+          </button>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="plate-numeral">Plate I</span>
+          <span class="plate-sep" aria-hidden="true">&mdash;</span>
+          <span class="plate-desc">Momma Pig waves goodbye as the three brothers set out down the sunlit country lane.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 1 (Between Picture 1 & Picture 2) -->
+      <section class="story-passage reveal" aria-label="Part One: Setting Out and Building Three Houses">
+        <p class="story-paragraph">
+          Once upon a time, in a rose-covered cottage at the edge of an English meadow, there lived a kindly mother pig and her three cheerful little pigs. When the morning came for them to seek their fortune in the wide world, Momma Pig stood on the porch waving her handkerchief and called after them, &ldquo;Build your houses strong and well, my dears, and beware the Big Bad Wolf!&rdquo; Down the winding lane they marched, and soon each brother chose his own craft: the first pig tied sweet golden sheaves into an airy little house of straw in a single afternoon; the second hammered sturdy pine branches into a woodland cabin of sticks; while the third worked patiently on the sunny hilltop, laying brick upon solid red brick with smooth mortar and a tall brick chimney.
+        </p>
+      </section>
+
+      <!-- PICTURE 2 -->
+      <figure class="story-plate reveal" id="plate-2" data-index="1">
+        <div class="plate-mat">
+          <button type="button" class="plate-trigger" data-lightbox-index="1" aria-label="Enlarge Plate II: Each pig building his house of straw, sticks, and bricks">
+            <img
+              src="images/pigs-2-building-houses.jpg"
+              alt="The first little pig building a house of golden straw, the second hammering a wooden stick cabin, and the third carefully laying red bricks with a trowel on the hilltop"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="plate-zoom-hint" aria-hidden="true">View full plate</span>
+          </button>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="plate-numeral">Plate II</span>
+          <span class="plate-sep" aria-hidden="true">&mdash;</span>
+          <span class="plate-desc">A hut of golden straw, a cabin of woodland sticks, and a hilltop cottage of red brick.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 2 (Between Picture 2 & Picture 3) -->
+      <section class="story-passage reveal" aria-label="Part Two: The Wolf Blows Down the Straw and Stick Houses">
+        <p class="story-paragraph">
+          Scarcely had the last roof been set when the Big Bad Wolf came prowling down the lane. First he knocked at the house of straw: &ldquo;Little pig, little pig, let me come in!&rdquo; &ldquo;No, no, not by the hair of my chinny chin chin!&rdquo; cried the first pig. &ldquo;Then I&rsquo;ll huff, and I&rsquo;ll puff, and I&rsquo;ll blow your house in!&rdquo; snarled the wolf—and with one tremendous gust, golden straw swirled across the valley while the first pig raced straight to his brother&rsquo;s cabin of sticks. Close behind padded the wolf, pounding on the wooden door and roaring the very same threat. Again he filled his lungs, <em class="sound-cue">huffed and puffed</em>, and sent the sticks tumbling into the sky, sending both startled brothers sprinting uphill toward the sturdy red brick house.
+        </p>
+      </section>
+
+      <!-- PICTURE 3 -->
+      <figure class="story-plate reveal" id="plate-3" data-index="2">
+        <div class="plate-mat">
+          <button type="button" class="plate-trigger" data-lightbox-index="2" aria-label="Enlarge Plate III: The Big Bad Wolf blowing down the straw and stick houses">
+            <img
+              src="images/pigs-3-wolf-straw-sticks.jpg"
+              alt="The Big Bad Wolf blowing a swirling gust of wind that scatters the straw hut and stick cabin while the first two little pigs race uphill toward the brick cottage"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="plate-zoom-hint" aria-hidden="true">View full plate</span>
+          </button>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="plate-numeral">Plate III</span>
+          <span class="plate-sep" aria-hidden="true">&mdash;</span>
+          <span class="plate-desc">Straw and sticks whirl into the sky as the two brothers race toward the brick hilltop.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 3 (Between Picture 3 & Picture 4) -->
+      <section class="story-passage reveal" aria-label="Part Three: The Wolf Tries the Brick House">
+        <p class="story-paragraph">
+          Safe behind the heavy oak door, all three little pigs peered out through the warm shuttered window as the Big Bad Wolf strode up the garden path. &ldquo;Little pigs, little pigs, let me come in!&rdquo; he growled. &ldquo;Not by the hairs of our chinny chin chins!&rdquo; they answered together. Furious, the wolf planted his boots, swelled his cheeks until they glowed crimson, and <em class="sound-cue sound-cue--loud">HUFFED AND PUFFED</em> with every ounce of breath in his body. Autumn leaves whipped across the lawn and tree boughs bent in the gale—yet the solid red brick cottage did not tremble so much as a single brick, leaving the wolf gasping and out of breath on the doorstep.
+        </p>
+      </section>
+
+      <!-- PICTURE 4 -->
+      <figure class="story-plate reveal" id="plate-4" data-index="3">
+        <div class="plate-mat">
+          <button type="button" class="plate-trigger" data-lightbox-index="3" aria-label="Enlarge Plate IV: The Big Bad Wolf unable to blow down the brick house">
+            <img
+              src="images/pigs-4-wolf-brick-house.jpg"
+              alt="The Big Bad Wolf puffing red-faced outside the rock-solid red brick house while all three smiling little pigs peek safely out the warm glowing window"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="plate-zoom-hint" aria-hidden="true">View full plate</span>
+          </button>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="plate-numeral">Plate IV</span>
+          <span class="plate-sep" aria-hidden="true">&mdash;</span>
+          <span class="plate-desc">No matter how hard the wolf huffs and puffs, the brick cottage stands firm as stone.</span>
+        </figcaption>
+      </figure>
+
+      <!-- PARAGRAPH 4 (Between Picture 4 & Picture 5) -->
+      <section class="story-passage reveal" aria-label="Part Four: Down the Chimney">
+        <p class="story-paragraph">
+          Determined not to be outdone, the crafty wolf glanced upward at the slate roof and hatched one last scheme. Clambering onto the ridge tiles as the evening sky turned to gold, he peered into the tall red chimney and prepared to drop straight down into the room below. Yet the third little pig heard claws scraping overhead and had already stoked the stone hearth beneath a great black iron cauldron of bubbling hot vegetable soup. The instant the wolf began to slide down the flue, a billowing cloud of hot steam met his nose—sending him scrambling straight back off the roof and bolting far over the hills, while the three little pigs cheered happily together in their cozy, unshakeable brick home.
+        </p>
+      </section>
+
+      <!-- PICTURE 5 -->
+      <figure class="story-plate reveal" id="plate-5" data-index="4">
+        <div class="plate-mat">
+          <button type="button" class="plate-trigger" data-lightbox-index="4" aria-label="Enlarge Plate V: The wolf trying to climb down the chimney above the bubbling cauldron">
+            <img
+              src="images/pigs-5-wolf-chimney.jpg"
+              alt="Cutaway sunset view of the red brick cottage showing the startled wolf climbing onto the steaming chimney above a bubbling soup cauldron while all three little pigs cheer safely inside"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="plate-zoom-hint" aria-hidden="true">View full plate</span>
+          </button>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="plate-numeral">Plate V</span>
+          <span class="plate-sep" aria-hidden="true">&mdash;</span>
+          <span class="plate-desc">A steaming cauldron guards the hearth as the three brothers celebrate safely at home.</span>
+        </figcaption>
+      </figure>
+    </article>
+
+    <footer class="story-colophon reveal">
+      <div class="ornament-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M2 8h10M24 8h10" stroke-linecap="round" />
+          <path d="M18 2l5 6-5 6-5-6 5-6z" />
+          <circle cx="18" cy="8" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+        <span></span>
       </div>
-      <div id="scroll-container" class="scroll-container"></div>
-    </section>
+      <p class="colophon-closing">And the three little pigs lived warmly and safely ever after.</p>
+      <p class="colophon-credit">
+        Adapted from the traditional English fairy tale collected by Joseph Jacobs.
+      </p>
+      <a href="#top" class="back-to-top" id="btn-back-to-top">Return to the beginning &uarr;</a>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <p>
-      <strong>The Three Little Pigs</strong> &mdash; Tap the action button on every scene to build houses, huff &amp; puff, and send the wolf flying out the chimney!
-    </p>
-  </footer>
+  <!-- Full-Screen Plate Lightbox -->
+  <div class="lightbox" id="plate-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close full-screen plate">&times;</button>
+      <div class="lightbox-figure-wrap">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous illustration">&#8249;</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+          <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next illustration">&#8250;</button>
+      </div>
+    </div>
+  </div>
 
-  <script src="art.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
