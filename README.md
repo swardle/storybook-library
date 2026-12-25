@@ -13,7 +13,7 @@ A unified family collection of interactive illustrated storybook websites, hoste
 7. **[The Gingerbread Man](./gingerbread-man/)** — Five reference-locked countryside watercolor plates with a cozy bedtime-friendly river escape ending.
 8. **[Jack and the Beanstalk](./jack-and-the-beanstalk/)** — Five reference-locked golden-age English fairytale watercolor plates from five speckled magic beans to the cloud castle and singing harp.
 9. **[Goodnight, Little Fire Engine](./goodnight-little-fire-engine/)** — Five reference-locked twilight watercolor plates following a friendly red village fire engine through a gentle kitten rescue and cozy firehouse goodnight.
-10. **[A Cozy Christmas Eve Story](./christmas-eve-story/)** *(text edition ready; watercolor plates queued for next image quota window)*
+10. **[A Cozy Christmas Eve Story](./christmas-eve-story/)** — Five reference-locked holiday watercolor plates from the snow-blanketed village and moonlit sleigh to the glowing hearth and rosy-gold Christmas morning dawn.
 
 ## Live Site
 
@@ -29,3 +29,4 @@ Hosted via GitHub Pages from the `main` branch (`/ (root)`):
 - **The Gingerbread Man:** `https://swardle.github.io/storybook-library/gingerbread-man/`
 - **Jack and the Beanstalk:** `https://swardle.github.io/storybook-library/jack-and-the-beanstalk/`
 - **Goodnight, Little Fire Engine:** `https://swardle.github.io/storybook-library/goodnight-little-fire-engine/`
+- **A Cozy Christmas Eve Story:** `https://swardle.github.io/storybook-library/christmas-eve-story/`
