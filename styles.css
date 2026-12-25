@@ -181,6 +181,44 @@ body::before {
   background: hsl(42, 34%, 92%);
 }
 
+.cover-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 11px;
+  border: 1px solid var(--border-frame);
+  background: radial-gradient(circle at 30% 25%, hsl(42, 62%, 94%), hsl(35, 42%, 86%));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.placeholder-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brick);
+}
+
+.placeholder-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+  color: var(--ink-main);
+}
+
+.placeholder-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
 .book-card:hover .cover-mat img,
 .book-card:hover .cover-svg {
   transform: scale(1.015);
