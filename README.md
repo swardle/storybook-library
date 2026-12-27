@@ -11,7 +11,7 @@ A unified family collection of interactive illustrated storybook websites, hoste
 5. **[The Snowy Woodland Express](./snowy-woodland-express/)** — Five reference-locked winter watercolor plates aboard a lantern-lit crimson-and-brass steam train with Starlight Night reading mode.
 6. **[Kiki & The Seaside Bakery](./kiki-seaside-bakery/)** — Five sunlit coastal watercolor plates following a young apprentice witch and her black cat delivering warm bread across a seaside harbor.
 7. **[The Gingerbread Man](./gingerbread-man/)** — Seven reference-locked countryside watercolor plates (old couple, spotted cow, chestnut horse, pink pig, farm dog & cat, full-crowd river crossing, and the classic cheeky red fox finale).
-8. **[Jack and the Beanstalk](./jack-and-the-beanstalk/)** — Five reference-locked golden-age English fairytale watercolor plates from five speckled magic beans to the cloud castle and singing harp.
+8. **[Jack and the Beanstalk](./jack-and-the-beanstalk/)** — Complete ten-plate golden-age English fairytale edition (market trade, magic beans, climbing the stalk, hiding in the giant's kitchen, bag of gold coins, golden hen & singing harp, "Master! Master!" chase, haystack crash landing, and cottage finale).
 9. **[Goodnight, Little Fire Engine](./goodnight-little-fire-engine/)** — Five reference-locked twilight watercolor plates following a friendly red village fire engine through a gentle kitten rescue and cozy firehouse goodnight.
 10. **[A Cozy Christmas Eve Story](./christmas-eve-story/)** — Five reference-locked holiday watercolor plates from the snow-blanketed village and moonlit sleigh to the glowing hearth and rosy-gold Christmas morning dawn.
 
